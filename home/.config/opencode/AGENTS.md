@@ -3,4 +3,4 @@
 - Before any task, make sure local repo has all remote changes
 - Use `bh` for working with Bitbucket pull requests / repos
 - Repo code, comments, descriptions should never contain personal data or details from local systems or other repos
-- Always run subagents at high effort
+- Run subagents at high effort
