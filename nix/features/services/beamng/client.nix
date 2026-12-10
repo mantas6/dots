@@ -4,7 +4,7 @@
 #   . /run/agenix/beamng-env
 #   curl -H "Authorization: Bearer $BEAMNG_TOKEN" http://ix:29293/files/
 {...}: {
-  flake.modules.nixos."services-beamng" = {
+  flake.modules.nixos."services-beamng-client" = {
     imports = [./_common.nix];
   };
 }
