@@ -1,5 +1,6 @@
 # gauge-web instrument cluster on the gaming host: dashboard for the LAN on
-# http://<host>:8500, its BeamNG mod copied into the native build's user folder
+# http://<host>:8500, its BeamNG mod copied into mods/unpacked of the native
+# build's user folder
 {inputs, ...}: {
   flake.modules.nixos."integrations-beamng-gauge-web" = {
     lib,
@@ -12,18 +13,16 @@
     modPort = 4445;
     dataDir = "/var/lib/gauge-web";
 
-    # What scripts/install-mod.sh does, as a zip the game loads from mods/
-    mod = pkgs.runCommand "gaugeweb.zip" {nativeBuildInputs = [pkgs.zip];} ''
-      cp -r ${src}/mod mod
-      chmod -R u+w mod
-      cd mod
-      protocol=lua/vehicle/protocols/gaugeweb.lua
-      sed -i 's/^local TARGET_PORT = .*/local TARGET_PORT = ${toString modPort}/' $protocol
-      grep -qx 'local TARGET_PORT = ${toString modPort}' $protocol
-      # Fixed times and order keep the zip reproducible
-      find . -exec touch -t 198001010000 {} +
-      find . -type f | sort | zip -qX $out -@
+    # The mod as scripts/install-mod.sh lays it out, with the port filled in
+    protocol = pkgs.runCommand "gaugeweb.lua" {} ''
+      sed 's/^local TARGET_PORT = .*/local TARGET_PORT = ${toString modPort}/' \
+        ${src}/mod/lua/vehicle/protocols/gaugeweb.lua >$out
+      grep -qx 'local TARGET_PORT = ${toString modPort}' $out
     '';
+    modFiles = {
+      "lua/vehicle/protocols/gaugeweb.lua" = protocol;
+      "scripts/gaugeweb/modScript.lua" = "${src}/mod/scripts/gaugeweb/modScript.lua";
+    };
 
     # Merged over the UI-edited settings on every start
     settings = pkgs.writeText "gauge-web-settings.json" (builtins.toJSON {
@@ -57,13 +56,18 @@
 
     networking.firewall.allowedTCPPorts = [port];
 
-    # A copy, not a store symlink, so the game reads it like any other mod
+    # Copies, not store symlinks, so the game reads them like any other mod
     hjem.users.mantas = {
       enable = true;
-      xdg.data.files."BeamNG/BeamNG.drive/current/mods/gaugeweb.zip" = {
-        type = "copy";
-        source = mod;
-      };
+      xdg.data.files =
+        lib.mapAttrs' (rel: source: {
+          name = "BeamNG/BeamNG.drive/current/mods/unpacked/gaugeweb/${rel}";
+          value = {
+            type = "copy";
+            inherit source;
+          };
+        })
+        modFiles;
     };
   };
 }
