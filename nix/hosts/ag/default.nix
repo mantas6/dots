@@ -26,6 +26,7 @@
         agents-claude-timer
         agents-codex-timer
         agents-t3code
+        agents-cli-proxy-api
       ])
       ++ [./_hardware.nix];
 
