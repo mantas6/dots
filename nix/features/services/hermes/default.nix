@@ -1,7 +1,6 @@
 {inputs, ...}: {
   flake.modules.nixos."services-hermes" = {
     self,
-    config,
     pkgs,
     pkgs-unstable,
     ...
@@ -67,7 +66,6 @@
         };
 
         # Discord voice channels transcribe speech with local faster-whisper.
-        # Inbound voice messages stay untranscribed via gateway.json below.
         stt = {
           enabled = true;
           provider = "local";
@@ -121,14 +119,5 @@
     # finds it on NixOS through LD_LIBRARY_PATH set at process start.
     systemd.services.hermes-agent.environment.LD_LIBRARY_PATH =
       pkgs.lib.makeLibraryPath [pkgs.libopus];
-
-    # The gateway's flat stt_enabled key overrides stt.enabled for inbound
-    # voice messages only, so Telegram voice notes reach the model as audio
-    # files. config.yaml cannot set it; only the legacy gateway.json can.
-    systemd.tmpfiles.rules = [
-      "L+ ${config.services.hermes-agent.stateDir}/.hermes/gateway.json - - - - ${
-        pkgs.writeText "hermes-gateway.json" (builtins.toJSON {stt_enabled = false;})
-      }"
-    ];
   };
 }
