@@ -15,7 +15,7 @@
         disks-normal
         jobs-os-upgrade
         services-hermes
-        integrations-beamng-hermes
+        integrations-beamng-hermes-client
       ])
       ++ [./_hardware.nix];
 

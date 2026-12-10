@@ -1,6 +1,6 @@
 # BeamNG MCP server and scripting token for Hermes
 {...}: {
-  flake.modules.nixos."integrations-beamng-hermes" = {config, ...}: let
+  flake.modules.nixos."integrations-beamng-hermes-client" = {config, ...}: let
     inherit (import ./_vars.nix) url;
   in {
     imports = [./_common.nix];
