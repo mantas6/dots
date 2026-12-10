@@ -11,11 +11,11 @@
       sources = {
         x86_64-linux = {
           variant = "linux_amd64_no-plugin";
-          hash = "sha256-bAPaDkCPY+1xkPS59r0QEbA06ddgHqB63BcBxfThsvk=";
+          hash = "sha256-kfKx2CT38E3xaZ2EFZ+GG5seuJ7HhHnco3IAT01b+e8=";
         };
         aarch64-linux = {
           variant = "linux_aarch64_no-plugin";
-          hash = "sha256-bHxHHQqJh3SzH5Tgj58v/pD4KH0xtrQsSpXgJGv4Lko=";
+          hash = "sha256-Kg5WNpX+KhZume1XPgLbfKintbaMKECSw4d8KcShht8=";
         };
       };
 
@@ -28,7 +28,7 @@
     in
       stdenv.mkDerivation (finalAttrs: {
         pname = "cli-proxy-api";
-        version = "8.1.4";
+        version = "8.1.19";
 
         src = fetchurl {
           url = "https://github.com/router-for-me/CLIProxyAPI/releases/download/v${finalAttrs.version}/CLIProxyAPI_${finalAttrs.version}_${variant}.tar.gz";
