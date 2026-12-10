@@ -24,12 +24,10 @@ fn-brew() {
         echo 'Restart the shell, run stow and then re-run this command'
         exit 0
     else
-        local -x HOMEBREW_VERBOSE=1
-
-        brew update
-        brew bundle --global
-        brew bundle upgrade --global
-        brew bundle cleanup --global --force
+        brew update --verbose
+        brew bundle --global --verbose
+        brew bundle upgrade --global --verbose
+        brew bundle cleanup --global --force --verbose
     fi
 }
 
