@@ -30,6 +30,12 @@
           hash = "sha256-1lPNj47vTPLBK7mVm+PngV8C/ZsjJ2EN4ffXGU2TlQo=";
         };
 
+        # Entries without autotype field: type "user :tab" only if user field is set, then default_autotype
+        postPatch = ''
+          substituteInPlace rofi-pass \
+            --replace-fail '"''${USERNAME_field} :tab pass"' '"''${stuff[$USERNAME_field]:+$USERNAME_field :tab }''${default_autotype}"'
+        '';
+
         nativeBuildInputs = [makeBinaryWrapper];
 
         dontBuild = true;

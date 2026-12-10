@@ -17,15 +17,7 @@
 
     environment.systemPackages = with pkgs; [
       pass
-      # Entries without autotype field: type "user :tab" only if user field is set, then default_autotype
-      (self.packages.${pkgs.stdenv.hostPlatform.system}.rofi-pass.overrideAttrs (old: {
-        postPatch =
-          (old.postPatch or "")
-          + ''
-            substituteInPlace rofi-pass \
-              --replace-fail '"''${USERNAME_field} :tab pass"' '"''${stuff[$USERNAME_field]:+$USERNAME_field :tab }''${default_autotype}"'
-          '';
-      }))
+      self.packages.${pkgs.stdenv.hostPlatform.system}.rofi-pass
       pwgen
     ];
 
