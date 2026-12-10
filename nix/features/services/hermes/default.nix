@@ -65,7 +65,11 @@
           idle_minutes = 60 * 4;
         };
 
-        stt.enabled = false;
+        # Discord voice channels transcribe speech with local faster-whisper.
+        stt = {
+          enabled = true;
+          provider = "local";
+        };
       };
 
       extraPackages = with pkgs-unstable; [
@@ -110,5 +114,10 @@
         pnpm
       ];
     };
+
+    # Discord voice loads libopus via ctypes.util.find_library, which only
+    # finds it on NixOS through LD_LIBRARY_PATH set at process start.
+    systemd.services.hermes-agent.environment.LD_LIBRARY_PATH =
+      pkgs.lib.makeLibraryPath [pkgs.libopus];
   };
 }
