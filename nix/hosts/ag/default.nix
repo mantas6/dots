@@ -22,7 +22,7 @@
         collections-develop
         progs-shell
         services-docker
-        services-beamng-client
+        integrations-beamng-client
         agents-claude-timer
         agents-codex-timer
         agents-t3code

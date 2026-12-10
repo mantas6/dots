@@ -1,6 +1,6 @@
 # Caddy on the gaming host: BeamNG MCP at /, game files at /files/
 {...}: {
-  flake.modules.nixos."services-beamng-server" = {
+  flake.modules.nixos."integrations-beamng-server" = {
     lib,
     config,
     ...

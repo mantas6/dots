@@ -23,7 +23,7 @@
         progs-gaming
         # services-printing
         services-docker
-        services-beamng-server
+        integrations-beamng-server
         services-sat-backups
       ])
       ++ [./_hardware.nix];
