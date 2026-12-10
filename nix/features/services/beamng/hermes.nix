@@ -6,10 +6,11 @@
     imports = [./_common.nix];
 
     services.hermes-agent = {
+      # BEAMNG_TOKEN and BEAMNG_URL land in Hermes' env
       environmentFiles = [config.age.secrets.beamng-env.path];
       environment.BEAMNG_URL = url;
 
-      # Hermes expands ${VAR} from its env file, keeping the token out of the store
+      # Expanded from that env, keeping the token out of the store
       mcpServers.beamng = {
         # Path is BeamNG's, the proxy passes it through unchanged
         url = "${url}/mcp";

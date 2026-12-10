@@ -1,7 +1,8 @@
 # BeamNG MCP and game files, shared over the LAN behind one bearer token.
-# Exports BEAMNG_TOKEN and BEAMNG_URL in shells for scripting:
+# Installs the token for scripting:
 #
-#   curl -H "Authorization: Bearer $BEAMNG_TOKEN" "$BEAMNG_URL/files/"
+#   . /run/agenix/beamng-env
+#   curl -H "Authorization: Bearer $BEAMNG_TOKEN" http://ix:29293/files/
 {...}: {
   flake.modules.nixos."services-beamng" = {
     imports = [./_common.nix];
