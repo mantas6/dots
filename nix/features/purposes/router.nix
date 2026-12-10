@@ -195,6 +195,9 @@
       firewall = {
         enable = true;
         allowPing = false;
+        # 26.11 defaults to "loose", which lets WAN packets with LAN source
+        # addresses through; single-uplink router, so strict costs nothing.
+        checkReversePath = "strict";
 
         interfaces.${wanIfName}.allowedTCPPorts = [];
 
