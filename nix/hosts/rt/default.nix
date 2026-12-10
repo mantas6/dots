@@ -15,6 +15,7 @@
         disks-normal
         jobs-os-upgrade
         services-hermes
+        services-beamng-hermes
       ])
       ++ [./_hardware.nix];
 
