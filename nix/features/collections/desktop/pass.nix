@@ -1,11 +1,15 @@
 {...}: {
-  flake.modules.nixos."collections-desktop" = {pkgs, ...}: let
+  flake.modules.nixos."collections-desktop" = {
+    self,
+    pkgs,
+    ...
+  }: let
     serviceName = "pass-pull";
   in {
     programs.gnupg = {
       agent = {
         enable = true;
-        pinentryPackage = pkgs.pinentry-gtk2;
+        pinentryPackage = pkgs.pinentry-qt;
         # Hide pinentry's "Save in password manager" checkbox (gnome-keyring)
         settings.no-allow-external-cache = "";
       };
@@ -14,7 +18,7 @@
     environment.systemPackages = with pkgs; [
       pass
       # Entries without autotype field: type "user :tab" only if user field is set, then default_autotype
-      (rofi-pass.overrideAttrs (old: {
+      (self.packages.${pkgs.stdenv.hostPlatform.system}.rofi-pass.overrideAttrs (old: {
         postPatch =
           (old.postPatch or "")
           + ''
