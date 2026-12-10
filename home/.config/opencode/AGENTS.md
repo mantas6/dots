@@ -1,6 +1,1 @@
-- Use `trash` instead of `rm` when possible
-- If needed program is not installed use `nix run` (on NixOS only)
-- Before any task, make sure local repo has all remote changes
-- Use `bh` for working with Bitbucket pull requests / repos
-- Repo code, comments, descriptions should never contain personal data or details from local systems or other repos
-- Run subagents at high effort
+../../../etc/AGENTS.md
