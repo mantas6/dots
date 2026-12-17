@@ -20,6 +20,16 @@
       url = "github:mantas6/voicedm";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # No flake of its own: served from source, no build step
+    gauge-web = {
+      url = "github:mantas6/gauge-web";
+      flake = false;
+    };
+
+    hjem = {
+      url = "github:feel-co/hjem";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     flake-parts.url = "github:hercules-ci/flake-parts";
     import-tree.url = "github:vic/import-tree";

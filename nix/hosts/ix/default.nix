@@ -24,6 +24,7 @@
         # services-printing
         services-docker
         integrations-beamng-server
+        integrations-beamng-gauge-web
         services-sat-backups
       ])
       ++ [./_hardware.nix];

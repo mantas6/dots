@@ -79,6 +79,22 @@
         "type": "github"
       }
     },
+    "gauge-web": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796884514,
+        "narHash": "sha256-Iuc4uZTr/5iAWFcu+IlrhJcvC65KcbZjEvbsyA9wp0Y=",
+        "owner": "mantas6",
+        "repo": "gauge-web",
+        "rev": "39a9701cb2744a311239b0b484c3d982537d3a99",
+        "type": "github"
+      },
+      "original": {
+        "owner": "mantas6",
+        "repo": "gauge-web",
+        "type": "github"
+      }
+    },
     "hermes-agent": {
       "inputs": {
         "flake-parts": "flake-parts_2",
@@ -99,6 +115,26 @@
       "original": {
         "owner": "NousResearch",
         "repo": "hermes-agent",
+        "type": "github"
+      }
+    },
+    "hjem": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796609731,
+        "narHash": "sha256-Mg1C5oy6BBuDm9rPtVSLp0MtwaAvqhRV6kK5SMXQ1MU=",
+        "owner": "feel-co",
+        "repo": "hjem",
+        "rev": "1b32026163d76a9a4c7825aaf0f1a350babb21d3",
+        "type": "github"
+      },
+      "original": {
+        "owner": "feel-co",
+        "repo": "hjem",
         "type": "github"
       }
     },
@@ -302,7 +338,9 @@
         "agenix": "agenix",
         "disko": "disko",
         "flake-parts": "flake-parts",
+        "gauge-web": "gauge-web",
         "hermes-agent": "hermes-agent",
+        "hjem": "hjem",
         "import-tree": "import-tree",
         "nixpkgs": "nixpkgs_2",
         "nixpkgs-unstable": "nixpkgs-unstable",
