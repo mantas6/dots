@@ -29,14 +29,6 @@
 
         handle @authorized {
           redir /mods /mods/
-          # Agents may delete their own mods, never the whole folder
-          @modsRootDelete {
-            method DELETE
-            path /mods/
-          }
-          handle @modsRootDelete {
-            respond "Forbidden" 403
-          }
           handle /mods/* {
             reverse_proxy 127.0.0.1:${toString modsPort}
           }
