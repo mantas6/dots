@@ -28,6 +28,15 @@
         }
 
         handle @authorized {
+          redir /mods /mods/
+          # Agents may delete their own mods, never the whole folder
+          @modsRootDelete {
+            method DELETE
+            path /mods/
+          }
+          handle @modsRootDelete {
+            respond "Forbidden" 403
+          }
           handle /mods/* {
             reverse_proxy 127.0.0.1:${toString modsPort}
           }
@@ -55,11 +64,16 @@
       BindReadOnlyPaths = ["-${gameDir}"];
     };
 
+    # Starts once the game has created its mods folder, even after boot
+    systemd.paths.beamng-mods = {
+      wantedBy = ["multi-user.target"];
+      pathConfig.PathExists = modsDir;
+    };
+
     # Runs as mantas so created files belong to the game's user; reachable
     # only through Caddy, which checks the token
     systemd.services.beamng-mods = {
       description = "Writable BeamNG unpacked mods";
-      wantedBy = ["multi-user.target"];
       unitConfig.ConditionPathIsDirectory = modsDir;
       serviceConfig = {
         User = "mantas";
