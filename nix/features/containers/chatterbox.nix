@@ -10,6 +10,8 @@
     backendPort = 18004;
     dataDir = "/var/lib/chatterbox";
     idleTime = "15min";
+    # About 3.4GB right after start
+    memoryLimit = "8g";
   in {
     # Exposes the GPU to containers via CDI (`--device nvidia.com/gpu=all`)
     hardware.nvidia-container-toolkit.enable = true;
@@ -23,6 +25,14 @@
 
       ports = ["127.0.0.1:${toString backendPort}:8004"];
       devices = ["nvidia.com/gpu=all"];
+
+      # The server's memory grows with use and is never given back. Past the
+      # limit the container is killed and the unit starts it again, instead
+      # of the host running out of memory. Same value for swap: no swapping
+      extraOptions = [
+        "--memory=${memoryLimit}"
+        "--memory-swap=${memoryLimit}"
+      ];
 
       environment = {
         HF_HUB_ENABLE_HF_TRANSFER = "1";
