@@ -59,6 +59,10 @@
           cron_mode = "approve";
         };
 
+        # Keep background memory/skill review running without pushing its notices
+        # into chat. Destructive memory proposals still require /memory approval.
+        display.memory_notifications = "off";
+
         session_reset = {
           mode = "idle";
           # Reset on the first user message after 4 hours of inactivity.
