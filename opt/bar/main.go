@@ -37,6 +37,8 @@ func main() {
 			p = cpuUsage(res)
 		case "CPU":
 			p = cpuTemp(res)
+		case "GPU":
+			p = gpuTemp(res)
 		case "Kernel":
 			p = kernelVersion(res)
 		case "Uptime":

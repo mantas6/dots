@@ -27,6 +27,10 @@ type CpuResult struct {
 	Temperature *float64 `json:"temperature"`
 }
 
+type GpuResult struct {
+	Temperature *float64 `json:"temperature"`
+}
+
 type UptimeResult struct {
 	Uptime int64 `json:"uptime"`
 }
