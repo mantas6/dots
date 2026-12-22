@@ -15,6 +15,7 @@
         disks-efi
         jobs-os-upgrade-desktop
         services-ollama
+        agents-ai-user
       ])
       ++ [./_hardware.nix];
 

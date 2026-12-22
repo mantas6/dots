@@ -1,46 +1,23 @@
-{...}: {
+{self, ...}: {
   flake.modules.nixos."agents-t3code" = {
     lib,
     config,
-    pkgs,
     pkgs-unstable,
     ...
   }: let
     zsh = lib.getExe config.users.users.mantas.shell;
     t3 = "${pkgs-unstable.t3code}/bin/t3";
   in {
-    environment.systemPackages = [pkgs-unstable.t3code];
+    imports = [self.modules.nixos."agents-t3code-browser"];
 
-    # T3's browser downloads a generic chrome-headless-shell binary, run it via nix-ld
-    programs.nix-ld = {
-      enable = true;
-      libraries = with pkgs; [
-        glib
-        nspr
-        nss
-        at-spi2-core
-        dbus
-        libx11
-        libxcomposite
-        libxdamage
-        libxext
-        libxfixes
-        libxrandr
-        libxcb
-        libgbm
-        expat
-        libxkbcommon
-        systemdLibs
-        alsa-lib
-      ];
-    };
+    environment.systemPackages = [pkgs-unstable.t3code];
 
     systemd.user.services.t3code = {
       description = "T3 Code server";
       wantedBy = ["default.target"];
       after = ["network-online.target"];
       wants = ["network-online.target"];
-      unitConfig.ConditionUser = "!root";
+      unitConfig.ConditionUser = "mantas";
       environment = {
         SHELL = zsh;
         T3CODE_HOME = "%h/.local/share/t3";
