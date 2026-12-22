@@ -1,5 +1,5 @@
 # Chatterbox Turbo TTS served over the network, started on demand
-# Requires the `hardware-nvidia-headless` feature
+# Runs on an AMD GPU through ROCm; the in-kernel amdgpu driver is enough
 {...}: {
   flake.modules.nixos."containers-chatterbox" = {
     pkgs,
@@ -11,24 +11,24 @@
     dataDir = "/var/lib/chatterbox";
     idleTime = "15min";
   in {
-    # Exposes the GPU to containers via CDI (`--device nvidia.com/gpu=all`)
-    hardware.nvidia-container-toolkit.enable = true;
-
     virtualisation.oci-containers.containers.chatterbox = {
-      # Pinned build of `main-nvidia` (CUDA 12.8 runtime, defaults to Turbo)
-      image = "ghcr.io/devnen/chatterbox-tts-server:sha-f9fb21c-nvidia";
+      # Pinned build of `main-rocm` (PyTorch 2.5.1 on ROCm 6.1, defaults to Turbo)
+      image = "ghcr.io/devnen/chatterbox-tts-server:sha-f9fb21c-rocm";
 
       # Started by the socket proxy, not at boot
       autoStart = false;
 
       ports = ["127.0.0.1:${toString backendPort}:8004"];
-      devices = ["nvidia.com/gpu=all"];
 
-      environment = {
-        HF_HUB_ENABLE_HF_TRANSFER = "1";
-        NVIDIA_VISIBLE_DEVICES = "all";
-        NVIDIA_DRIVER_CAPABILITIES = "compute,utility";
-      };
+      # ROCm compute (kfd) and render nodes; the container runs as root, so
+      # host video/render group membership is not needed
+      devices = ["/dev/kfd" "/dev/dri"];
+      extraOptions = ["--security-opt=seccomp=unconfined"];
+
+      # Cards the ROCm build has no kernels for need HSA_OVERRIDE_GFX_VERSION set
+      # from the host config, e.g. "10.3.0" for an RX 6600/6700 or "11.0.0" for
+      # an RX 7600
+      environment.HF_HUB_ENABLE_HF_TRANSFER = "1";
 
       volumes = [
         "${dataDir}/hf_cache:/app/hf_cache"
