@@ -33,10 +33,10 @@ vim.api.nvim_create_autocmd('LspAttach', {
     local ft = vim.bo[args.buf].filetype
 
     if ft == 'php' then
-      vim.keymap.set('n', '<leader>bm', ':silent w | :silent !php-fmt-ns %:p <CR>', { buffer = args.buf })
+      vim.keymap.set('n', '<leader>bm', ':silent w | :silent !php-fmt-ns %:p <CR>', { buf = args.buf })
     end
-    vim.keymap.set('n', '<leader>br', vim.lsp.buf.rename, { buffer = args.buf })
-    vim.keymap.set('n', '<leader>bn', vim.lsp.buf.code_action, { buffer = args.buf })
+    vim.keymap.set('n', '<leader>br', vim.lsp.buf.rename, { buf = args.buf })
+    vim.keymap.set('n', '<leader>bn', vim.lsp.buf.code_action, { buf = args.buf })
 
     -- local function format_buffer()
     --   vim.lsp.buf.format({
@@ -44,8 +44,8 @@ vim.api.nvim_create_autocmd('LspAttach', {
     --   });
     -- end
     --
-    -- vim.keymap.set('n', '<leader>bp', format_buffer, { buffer = args.buf })
-    -- vim.keymap.set('n', '<leader>f', format_buffer, { buffer = args.buf })
+    -- vim.keymap.set('n', '<leader>bp', format_buffer, { buf = args.buf })
+    -- vim.keymap.set('n', '<leader>f', format_buffer, { buf = args.buf })
   end,
 })
 
