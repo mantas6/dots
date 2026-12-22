@@ -18,7 +18,7 @@
       };
 
       # Let terminal and code execution reach the API, game files and the
-      # user folder ($BEAMNG_URL/user/: logs, writable mods and vehicles)
+      # writable user folder ($BEAMNG_URL/user/: logs, mods, vehicles)
       settings.terminal.env_passthrough = ["BEAMNG_TOKEN" "BEAMNG_URL"];
     };
   };

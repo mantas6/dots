@@ -1,5 +1,5 @@
 # Caddy on the gaming host: BeamNG MCP at /, game files at /files/,
-# BeamNG user folder at /user/ (writable unpacked mods and vehicle configs)
+# writable BeamNG user folder at /user/
 {...}: {
   flake.modules.nixos."integrations-beamng-server" = {
     lib,
@@ -18,9 +18,6 @@
     userSocket = "/run/beamng-user.sock";
     gameDir = "${home}/.local/share/Steam/steamapps/common/BeamNG.drive";
     userDir = "${home}/.local/share/BeamNG/BeamNG.drive/current";
-    # Writable inside the otherwise read-only user folder; installed repo
-    # mods and zips stay untouched
-    writableDirs = ["mods/unpacked" "vehicles"];
     # Settings, cloud saves and caches stay out of reach
     privatePaths = ["settings" "temp" "knownFiles.json"];
   in {
@@ -35,36 +32,25 @@
           header Authorization "Bearer {$BEAMNG_TOKEN}"
         }
 
-        # Only unpacked mods may be deleted or moved away
-        @protected {
-          method DELETE MOVE
-          not path /user/mods/unpacked/* /mods/*
-        }
-
         handle @authorized {
-          # route keeps the order below, so the 403 check runs first
-          route {
-            respond @protected "Forbidden" 403
-
-            redir /user /user/
-            handle /user/* {
-              reverse_proxy unix/${userSocket}
-            }
-            # Older alias for unpacked mods
-            redir /mods /mods/
-            handle_path /mods/* {
-              rewrite * /user/mods/unpacked{path}
-              reverse_proxy unix/${userSocket}
-            }
-            handle_path /files/* {
-              root * ${gameDir}
-              file_server browse
-            }
-            handle {
-              reverse_proxy ${mcp} {
-                header_up Host {upstream_hostport}
-                flush_interval -1
-              }
+          redir /user /user/
+          handle /user/* {
+            reverse_proxy unix/${userSocket}
+          }
+          # Older alias for unpacked mods
+          redir /mods /mods/
+          handle_path /mods/* {
+            rewrite * /user/mods/unpacked{path}
+            reverse_proxy unix/${userSocket}
+          }
+          handle_path /files/* {
+            root * ${gameDir}
+            file_server browse
+          }
+          handle {
+            reverse_proxy ${mcp} {
+              header_up Host {upstream_hostport}
+              flush_interval -1
             }
           }
         }
@@ -90,7 +76,7 @@
     # Runs as mantas so created files belong to the game's user; reachable
     # only through Caddy, which checks the token
     systemd.services.beamng-user = {
-      description = "BeamNG user folder, writable mods and vehicle configs";
+      description = "Writable BeamNG user folder";
       unitConfig.ConditionPathIsDirectory = userDir;
       serviceConfig = {
         User = "mantas";
@@ -98,12 +84,11 @@
         RuntimeDirectory = "beamng-user";
         RuntimeDirectoryMode = "0700";
         Restart = "on-failure";
-        # Sees nothing of home but the user folder, read-only apart from
-        # the writable dirs; "-" skips paths the game hasn't created yet
+        # Sees nothing of home but the user folder, minus its private paths;
+        # "-" skips paths the game hasn't created yet
         ProtectSystem = "strict";
         ProtectHome = "tmpfs";
-        BindReadOnlyPaths = [userDir];
-        BindPaths = map (d: "-${userDir}/${d}") writableDirs;
+        BindPaths = [userDir];
         InaccessiblePaths = map (p: "-${userDir}/${p}") privatePaths;
         PrivateTmp = true;
         NoNewPrivileges = true;
