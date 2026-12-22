@@ -21,28 +21,7 @@
     # - upload_max_filesize / post_max_size (defaults are 2M)
     # - memory_limit (default 128M may be tight)
 
-    # Built from source, ahead of the version nixpkgs ships. Drop once
-    # nixpkgs' php85 catches up.
-    php = pkgs.php85.override {
-      version = "8.5.12";
-      hash = "sha256-/7YO3EN87WO1E35JhNs3moERxQBJxxFRDYuVgnfvwag=";
-    };
-
-    # These tests, new in 8.5.12, run `php-cgi -n`, which can't load filter
-    # when it's built as a separate extension the way nixpkgs builds it.
-    # (`packageOverrides` given to `.override` above never reaches the
-    # extension set, so it's patched here instead.)
-    patchExtension = ext:
-      if ext.extensionName == "filter"
-      then
-        ext.overrideAttrs (old: {
-          postPatch =
-            (old.postPatch or "")
-            + ''
-              rm ext/filter/tests/oom_filter_{default_encoded,input,input_array}.phpt
-            '';
-        })
-      else ext;
+    php = pkgs.php85;
 
     phpConfigured = php.buildEnv {
       # pdo, pdo_sqlite, mbstring, bcmath, curl, zip, intl, pcntl, posix are
@@ -51,7 +30,7 @@
         enabled,
         all,
       }:
-        map patchExtension enabled
+        enabled
         ++ (with all; [
           redis
         ]);
@@ -189,13 +168,22 @@
     systemd.services.sat-schedule =
       defaultServiceOptions
       // {
-        script = "php artisan schedule:run --no-interaction";
+        # Backgrounded so the unit finishes at once and the next tick can start
+        # a new run even if this one is still going; KillMode=process keeps
+        # the run alive after the unit stops.
+        script = "timeout 1h php artisan schedule:run &";
+
+        # systemd removes PrivateTmp as soon as the unit stops, while the
+        # backgrounded run is still going; temp files go to state that outlives it.
+        environment.TMPDIR = "/var/lib/sat/tmp";
 
         serviceConfig =
           defaultServiceConfig
           // {
             Type = "oneshot";
             Restart = "no";
+            KillMode = "process";
+            StateDirectory = ["sat" "sat/tmp"];
           };
 
         restartIfChanged = false;
@@ -203,6 +191,11 @@
 
         startAt = "minutely";
       };
+
+    # Clears temp files left behind by scheduler runs that died mid-way.
+    systemd.tmpfiles.rules = [
+      "e /var/lib/sat/tmp - - - 1d"
+    ];
 
     systemd.services.sat-octane =
       defaultServiceOptions

@@ -14,7 +14,7 @@
         base-home
         disks-normal
 
-        jobs-os-upgrade-desktop
+        jobs-os-upgrade
         jobs-dots-sync
 
         # purposes-app-server
@@ -22,6 +22,7 @@
         collections-develop
         progs-shell
         services-docker
+        integrations-beamng-client
         agents-claude-timer
         agents-codex-timer
         agents-t3code

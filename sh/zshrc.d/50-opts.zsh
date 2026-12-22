@@ -18,11 +18,11 @@ HISTFILE=~/.local/state/zsh/history
 SAVEHIST=$HISTSIZE
 
 setopt appendhistory
-# setopt sharehistory
+# NixOS enables this globally in /etc/zshrc
+unsetopt share_history
 setopt hist_ignore_space
 setopt hist_ignore_all_dups
 setopt hist_save_no_dups
-setopt hist_ignore_dups
 setopt hist_find_no_dups
 
 setopt autocd
@@ -36,8 +36,6 @@ zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
 zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
 zstyle ':completion:*' menu no
 zstyle ':fzf-tab:complete:cd:*' fzf-preview 'ls --color $realpath'
-
-autoload -Uz add-zsh-hook
 
 # Ring the bell on command error (uses status captured by the prompt precmd)
 _bell_on_error() {

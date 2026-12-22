@@ -24,12 +24,10 @@ fn-brew() {
         echo 'Restart the shell, run stow and then re-run this command'
         exit 0
     else
-        local -x HOMEBREW_VERBOSE=1
-
-        brew update
-        brew bundle --global
-        brew bundle upgrade --global
-        brew bundle cleanup --global --force
+        brew update --verbose
+        brew bundle --global --verbose
+        brew bundle upgrade --global --verbose
+        brew bundle cleanup --global --force --verbose
     fi
 }
 
@@ -60,7 +58,6 @@ fn-defaults() {
     defaults write com.apple.dock autohide -bool true
     defaults write NSGlobalDomain _HIHideMenuBar -bool true
 
-    defaults write com.apple.finder FXRemoveOldTrashItems -bool true
     defaults write NSGlobalDomain CGDisableCursorLocationMagnification -bool true
 
     # Get and set later:
@@ -124,6 +121,9 @@ fn-node() {
 fn-php() {
     bash -c "$(curl -fsSL https://php.new/install/mac/8.5)"
 
+    # Prevent macOS Taskgated from rejecting Herd's PHP signature.
+    codesign --force --sign - "$HOME/.config/herd-lite/bin/php"
+
     # local bin="$HOME/.local/bin/phpactor"
     # local tmp
     #
@@ -138,9 +138,6 @@ fn-php() {
 }
 
 fn-misc() {
-    rm -rf "$HOME/.qutebrowser"
-    ln -s "$HOME/.config/qutebrowser" "$HOME/.qutebrowser"
-
     local fzf_tab_path="$HOME/.local/state/zsh/fzf-tab"
     if [ ! -d "$fzf_tab_path" ]; then
         git clone https://github.com/Aloxaf/fzf-tab "$fzf_tab_path"
@@ -180,7 +177,7 @@ fn-fastfetch() {
         return 1
     }
 
-    url="https://github.com/fastfetch-cli/fastfetch/releases/download/${version}/fastfetch-macos-aarch64.tar.gz"
+    url="https://github.com/fastfetch-cli/fastfetch/releases/download/${version}/fastfetch-macos-universal.tar.gz"
     tmp="$(mktemp -d)"
 
     if curl -fsSLo "$tmp/fastfetch.tar.gz" "$url"; then

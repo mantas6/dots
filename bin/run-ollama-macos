@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Run Ollama on macOS, reachable from the LAN and tuned for unified memory
+
+[[ "$(uname)" != 'Darwin' ]] && exit 1
+
+# Quantized KV cache needs flash attention; a smaller context and q8_0 cache
+# keep memory use low, and the model stays loaded to avoid cold reloads
+export OLLAMA_HOST=0.0.0.0
+export OLLAMA_FLASH_ATTENTION=1
+export OLLAMA_KV_CACHE_TYPE=q8_0
+export OLLAMA_CONTEXT_LENGTH=8192
+# export OLLAMA_KEEP_ALIVE=-1
+
+# Keep the Mac awake while serving
+exec caffeinate -d ollama serve

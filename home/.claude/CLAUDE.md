@@ -1,1 +1,1 @@
-@~/.config/opencode/AGENTS.md
+../../etc/AGENTS.md

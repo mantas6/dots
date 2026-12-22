@@ -7,6 +7,7 @@
   }: let
     HOME = "/home/mantas";
     PHOTOSYNC_CACHE = "${HOME}/.local/state/photosync";
+    PHOTOSYNC_LEGACY_CACHE = "${HOME}/.dots/srv/photosync/cache";
     PHOTOSYNC_ORIGINALS = "${HOME}/Pictures/Gallery/Originals";
     PHOTOSYNC_SITE = "${HOME}/Pictures/Gallery/Site";
 
@@ -34,8 +35,20 @@
         SAT_TOKEN_PATH = config.age.secrets.notifications-token.path;
       };
 
+      preStart = ''
+        mkdir -p ${PHOTOSYNC_CACHE} ${PHOTOSYNC_ORIGINALS} ${PHOTOSYNC_SITE}
+
+        # One-time move of per-device cache lists from the pre-nix layout, so
+        # already imported photos are not re-imported and re-listed.
+        legacy=${PHOTOSYNC_LEGACY_CACHE}
+        if [ -d "$legacy" ]; then
+          find "$legacy" -maxdepth 1 -name '*.list' -exec mv -n -t ${PHOTOSYNC_CACHE} {} +
+          rm -f "$legacy/.gitignore"
+          rmdir --ignore-fail-on-non-empty "$legacy"
+        fi
+      '';
+
       serviceConfig = {
-        ExecStartPre = "${pkgs.coreutils}/bin/mkdir -p ${PHOTOSYNC_CACHE} ${PHOTOSYNC_ORIGINALS} ${PHOTOSYNC_SITE}";
         ExecStart = "${photosyncPkg}/bin/photosync-watch";
         User = "mantas";
         Restart = "always";

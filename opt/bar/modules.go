@@ -39,6 +39,27 @@ func cpuTemp(res json.RawMessage) *Part {
 	return &Part{Icon: "󰏈", Value: fmt.Sprintf("%.0fC", temp)}
 }
 
+func gpuTemp(res json.RawMessage) *Part {
+	var gpus []GpuResult
+	if err := json.Unmarshal(res, &gpus); err != nil {
+		return nil
+	}
+
+	var maxTemp *float64
+
+	for _, gpu := range gpus {
+		if gpu.Temperature != nil && (maxTemp == nil || *gpu.Temperature > *maxTemp) {
+			maxTemp = gpu.Temperature
+		}
+	}
+
+	if maxTemp == nil {
+		return nil
+	}
+
+	return &Part{Icon: "󰢮", Value: fmt.Sprintf("%.0fC", math.Round(*maxTemp))}
+}
+
 func memoryUsage(res json.RawMessage) *Part {
 	var mem MemoryResult
 	if err := json.Unmarshal(res, &mem); err != nil {
@@ -171,7 +192,7 @@ func diskUsage(res json.RawMessage) *Part {
 			continue
 		}
 
-		usagePercent := float64(p.Bytes.Used) / float64(p.Bytes.Total) * 100
+		usagePercent := float64(p.Bytes.Total-p.Bytes.Free) / float64(p.Bytes.Total) * 100
 		return &Part{Icon: "", Value: fmt.Sprintf("%.0f%%", usagePercent)}
 	}
 	return nil

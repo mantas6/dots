@@ -6,12 +6,22 @@
       agent = {
         enable = true;
         pinentryPackage = pkgs.pinentry-gtk2;
+        # Hide pinentry's "Save in password manager" checkbox (gnome-keyring)
+        settings.no-allow-external-cache = "";
       };
     };
 
     environment.systemPackages = with pkgs; [
       pass
-      rofi-pass
+      # Entries without autotype field: type "user :tab" only if user field is set, then default_autotype
+      (rofi-pass.overrideAttrs (old: {
+        postPatch =
+          (old.postPatch or "")
+          + ''
+            substituteInPlace rofi-pass \
+              --replace-fail '"''${USERNAME_field} :tab pass"' '"''${stuff[$USERNAME_field]:+$USERNAME_field :tab }''${default_autotype}"'
+          '';
+      }))
       pwgen
     ];
 

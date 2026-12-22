@@ -8,7 +8,7 @@ Deployed as a NixOS system service via the `services-photosync` flake module (`n
 
 For the automatic mounting and copying to work. External device root partition needs to have `.photosync` file with contents of the identifier (can be any string, as long as it is unique across different devices/volumes).
 
-State (per-device cache lists) lives in `~/.local/state/photosync`.
+State (per-device cache lists) lives in `~/.local/state/photosync`. Lists from the old in-repo location (`srv/photosync/cache`) are moved there on service start.
 
 ## Process
 
@@ -22,7 +22,7 @@ Main processes:
 
 Helpers:
 
-- `photosync-notify` - notifies about the process (Pushover)
+- `photosync-notify` - notifies about the process (`sat notify`)
 - `photosync-gallery` - generates a static gallery website
 
 ## Dependencies
@@ -31,7 +31,7 @@ Provided by the nix package:
 
 - `udisks2` - unprivileged device mounting
 - `exiftool` - retrieving photo creation date
-- `curl` - for notifications
+- `sat` - for notifications
 - `docker` - for static gallery generation
 
 ## Gallery

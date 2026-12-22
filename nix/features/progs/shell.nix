@@ -11,12 +11,16 @@
 
     programs.zsh = {
       enable = true;
+      # compinit runs in sh/zshrc.d/50-opts.zsh
+      enableGlobalCompInit = false;
       interactiveShellInit = with pkgs-unstable; ''
         source "${zsh-autosuggestions}/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
         source "${zsh-syntax-highlighting}/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
         source "${zsh-fzf-tab}/share/fzf-tab/fzf-tab.plugin.zsh"
         fpath=("${zsh-completions}/share/zsh/site-functions" $fpath)
       '';
+      # The prompt is defined in sh/zshrc.d/45-prompt.zsh
+      promptInit = "";
     };
 
     # Replaces the manual ssh-agent bootstrap formerly in sh/zshrc.d/80-ssh-agent.zsh.

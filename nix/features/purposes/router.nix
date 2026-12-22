@@ -118,6 +118,12 @@
         listen-address = "127.0.0.1,${lanIp}";
         dhcp-range = "${lanIp},${lanIpRangeEnd},30d";
 
+        # Fixed names for devices that do not send a usable hostname;
+        # resolvable as `<name>` and `<name>.lan`
+        dhcp-host = [
+          "60:7d:09:a9:4a:1c,w"
+        ];
+
         cache-size = 10000;
 
         local = "/lan/";

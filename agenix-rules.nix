@@ -41,4 +41,14 @@ in {
     publicKeys = users ++ [systems.l4];
     armor = true;
   };
+
+  "${basePath}/backups-token.age" = {
+    publicKeys = users ++ [systems.pd systems.l4 systems.mt systems.ix];
+    armor = true;
+  };
+
+  "${basePath}/beamng-env.age" = {
+    publicKeys = users ++ [systems.ix systems.rt systems.ag];
+    armor = true;
+  };
 }
