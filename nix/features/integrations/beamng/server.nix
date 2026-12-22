@@ -11,8 +11,11 @@
     home = config.users.users.mantas.home;
     # BeamNG's built-in MCP server only listens on 127.0.0.1:29292
     mcp = "127.0.0.1:29292";
-    # Unix socket instead of a TCP port, so only Caddy can reach the unauthenticated mods server
-    modsSocket = "/run/beamng-mods/dufs.sock";
+    # Unix sockets instead of a TCP port, so only Caddy can reach the
+    # unauthenticated mods server: dufs' own in a dir only mantas can open,
+    # and a systemd-owned one, mantas:caddy 0660, that Caddy connects to
+    dufsSocket = "/run/beamng-mods/dufs.sock";
+    modsSocket = "/run/beamng-mods.sock";
     gameDir = "${home}/.local/share/Steam/steamapps/common/BeamNG.drive";
     # Only unpacked mods, so installed repo mods and zips stay untouched
     modsDir = "${home}/.local/share/BeamNG/BeamNG.drive/current/mods/unpacked";
@@ -63,30 +66,48 @@
       pathConfig.PathExists = modsDir;
     };
 
-    # Runs as mantas so created files belong to the game's user; its socket
-    # is reachable only by Caddy, which checks the token
+    # Runs as mantas so created files belong to the game's user; reachable
+    # only through Caddy, which checks the token
     systemd.services.beamng-mods = {
       description = "Writable BeamNG unpacked mods";
       unitConfig.ConditionPathIsDirectory = modsDir;
       serviceConfig = {
         User = "mantas";
-        ExecStart = "${lib.getExe pkgs.dufs} --bind ${modsSocket} --path-prefix mods --allow-upload --allow-delete ${modsDir}";
-        # dufs creates the socket with the default umask; once it appears,
-        # hand it to Caddy's group only (connecting needs write access)
-        ExecStartPost = "+${pkgs.writeShellScript "beamng-mods-socket" ''
-          for _ in $(seq 50); do
-            [[ -S ${modsSocket} ]] && break
-            sleep 0.1
-          done
-          chown mantas:${config.services.caddy.group} ${modsSocket}
-          chmod 0660 ${modsSocket}
-        ''}";
+        ExecStart = "${lib.getExe pkgs.dufs} --bind ${dufsSocket} --path-prefix mods --allow-upload --allow-delete ${modsDir}";
         RuntimeDirectory = "beamng-mods";
+        RuntimeDirectoryMode = "0700";
         Restart = "on-failure";
         # Sees nothing of home but the mods dir
         ProtectSystem = "strict";
         ProtectHome = "tmpfs";
         BindPaths = [modsDir];
+        PrivateTmp = true;
+        NoNewPrivileges = true;
+      };
+    };
+
+    # dufs can't set its socket's owner or mode, so systemd holds the one
+    # Caddy uses and the first connection starts the proxy to dufs
+    systemd.sockets.beamng-mods-proxy = {
+      wantedBy = ["sockets.target"];
+      listenStreams = [modsSocket];
+      socketConfig = {
+        SocketUser = "mantas";
+        SocketGroup = config.services.caddy.group;
+        SocketMode = "0660";
+      };
+    };
+
+    systemd.services.beamng-mods-proxy = {
+      requires = ["beamng-mods.service"];
+      after = ["beamng-mods.service"];
+      serviceConfig = {
+        # Only mantas can open dufs' socket dir
+        User = "mantas";
+        ExecStart = "${config.systemd.package}/lib/systemd/systemd-socket-proxyd ${dufsSocket}";
+        ProtectSystem = "strict";
+        ProtectHome = true;
+        PrivateNetwork = true;
         PrivateTmp = true;
         NoNewPrivileges = true;
       };
