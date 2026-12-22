@@ -262,19 +262,33 @@ func volume(res json.RawMessage) *Part {
 		return nil
 	}
 
+	// Prefer the default sink, which is what the volume keys control. The
+	// "active" flag alone is unreliable: since fastfetch 2.71 it is inverted
+	// for PulseAudio ports with jack detection.
+	var fallback *SoundResult
 	for _, dev := range raw {
 		var p SoundResult
 		if err := json.Unmarshal(dev, &p); err != nil {
 			continue
 		}
 
-		if !slices.Contains(p.Type, "active") {
-			continue
+		if slices.Contains(p.Type, "main") {
+			return soundPart(p)
 		}
 
-		return &Part{Icon: "󰕾", Value: fmt.Sprintf("%v%%", p.Volume)}
+		if fallback == nil && slices.Contains(p.Type, "active") {
+			fallback = &p
+		}
+	}
+
+	if fallback != nil {
+		return soundPart(*fallback)
 	}
 	return nil
+}
+
+func soundPart(p SoundResult) *Part {
+	return &Part{Icon: "󰕾", Value: fmt.Sprintf("%v%%", p.Volume)}
 }
 
 func bluetoothBattery(res json.RawMessage) *Part {
