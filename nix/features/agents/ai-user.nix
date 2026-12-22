@@ -41,6 +41,8 @@
         codex
         t3code
         git
+        git-lfs
+        delta
         gh
         jq
         ripgrep
@@ -50,30 +52,9 @@
     # Contents are read in, so only these files (not the whole repo) reach the store
     hjem.users.${user}.files = {
       ".claude/CLAUDE.md".text = agents;
-      # Copied, not linked, as Claude writes to it; reset on each activation
-      ".claude/settings.json" = {
-        text = builtins.readFile ../../../home/.claude/settings.json;
-        type = "copy";
-      };
       ".codex/AGENTS.md".text = agents;
-      ".config/git/config".text = ''
-        [user]
-        	email = 6524518+mantas6@users.noreply.github.com
-        	name = Mantas
-
-        [init]
-        	defaultBranch = main
-
-        [push]
-        	autoSetupRemote = true
-
-        [fetch]
-        	prune = true
-
-        [credential "https://github.com"]
-        	helper =
-        	helper = !/usr/bin/env gh auth git-credential
-      '';
+      ".config/git/config".text = builtins.readFile ../../../home/.config/git/config;
+      ".config/git/ignore".text = builtins.readFile ../../../home/.config/git/ignore;
     };
 
     systemd.services.t3code-ai = {
