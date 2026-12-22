@@ -11,7 +11,8 @@
     home = config.users.users.mantas.home;
     # BeamNG's built-in MCP server only listens on 127.0.0.1:29292
     mcp = "127.0.0.1:29292";
-    modsPort = 29294;
+    # Unix socket instead of a TCP port, so only Caddy can reach the unauthenticated mods server
+    modsSocket = "/run/beamng-mods/dufs.sock";
     gameDir = "${home}/.local/share/Steam/steamapps/common/BeamNG.drive";
     # Only unpacked mods, so installed repo mods and zips stay untouched
     modsDir = "${home}/.local/share/BeamNG/BeamNG.drive/current/mods/unpacked";
@@ -30,7 +31,7 @@
         handle @authorized {
           redir /mods /mods/
           handle /mods/* {
-            reverse_proxy 127.0.0.1:${toString modsPort}
+            reverse_proxy unix/${modsSocket}
           }
           handle_path /files/* {
             root * ${gameDir}
@@ -62,14 +63,25 @@
       pathConfig.PathExists = modsDir;
     };
 
-    # Runs as mantas so created files belong to the game's user; reachable
-    # only through Caddy, which checks the token
+    # Runs as mantas so created files belong to the game's user; its socket
+    # is reachable only by Caddy, which checks the token
     systemd.services.beamng-mods = {
       description = "Writable BeamNG unpacked mods";
       unitConfig.ConditionPathIsDirectory = modsDir;
       serviceConfig = {
         User = "mantas";
-        ExecStart = "${lib.getExe pkgs.dufs} --bind 127.0.0.1 --port ${toString modsPort} --path-prefix mods --allow-upload --allow-delete ${modsDir}";
+        ExecStart = "${lib.getExe pkgs.dufs} --bind ${modsSocket} --path-prefix mods --allow-upload --allow-delete ${modsDir}";
+        # dufs creates the socket with the default umask; once it appears,
+        # hand it to Caddy's group only (connecting needs write access)
+        ExecStartPost = "+${pkgs.writeShellScript "beamng-mods-socket" ''
+          for _ in $(seq 50); do
+            [[ -S ${modsSocket} ]] && break
+            sleep 0.1
+          done
+          chown mantas:${config.services.caddy.group} ${modsSocket}
+          chmod 0660 ${modsSocket}
+        ''}";
+        RuntimeDirectory = "beamng-mods";
         Restart = "on-failure";
         # Sees nothing of home but the mods dir
         ProtectSystem = "strict";
