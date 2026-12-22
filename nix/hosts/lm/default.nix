@@ -27,6 +27,9 @@
 
     networking.hostName = "lm";
 
+    # RX 7600 (gfx1102) has no kernels in the ROCm build; run it as gfx1100
+    virtualisation.oci-containers.containers.chatterbox.environment.HSA_OVERRIDE_GFX_VERSION = "11.0.0";
+
     # The local Ollama first, then the ones on `au` and `w` (a Mac that is not
     # always on); the model picker offers all of them and marks those that are down
     services.voicedm.ollamaUrls = [
