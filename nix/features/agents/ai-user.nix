@@ -34,6 +34,8 @@
     users.groups.${user} = {};
     users.users.${user} = {
       isNormalUser = true;
+      # Run user timers (e.g. trash-empty) without a login session
+      linger = true;
       group = user;
       inherit home;
       packages = with pkgs-unstable; [
