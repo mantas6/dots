@@ -17,8 +17,8 @@
         headers.Authorization = "Bearer \${BEAMNG_TOKEN}";
       };
 
-      # Let terminal and code execution reach the API, game files and
-      # writable unpacked mods ($BEAMNG_URL/mods/)
+      # Let terminal and code execution reach the API, game files and the
+      # writable user folder ($BEAMNG_URL/user/: logs, mods, vehicles)
       settings.terminal.env_passthrough = ["BEAMNG_TOKEN" "BEAMNG_URL"];
     };
   };
