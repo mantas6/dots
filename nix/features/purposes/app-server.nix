@@ -38,7 +38,8 @@
       extraConfig = phpIniExtra;
     };
 
-    # Upstream's prebuilt release (embedded PHP 8.5 with its own extensions),
+    # Upstream's prebuilt release (embedded PHP 8.6 with its own extensions,
+    # so HTTP runs on 8.6 while the CLI, scheduler and Horizon use php85 above),
     # patched for NixOS; see nix/packages/frankenphp-bin.nix. Octane looks on
     # PATH before base_path, so it never downloads its own unpatched binary.
     frankenphp = self.packages.${pkgs.stdenv.hostPlatform.system}.frankenphp-bin.override {
