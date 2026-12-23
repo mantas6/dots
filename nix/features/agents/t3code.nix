@@ -2,14 +2,15 @@
   flake.modules.nixos."agents-t3code" = {
     lib,
     config,
+    self,
     pkgs,
-    pkgs-unstable,
     ...
   }: let
     zsh = lib.getExe config.users.users.mantas.shell;
-    t3 = "${pkgs-unstable.t3code}/bin/t3";
+    t3code = self.packages.${pkgs.stdenv.hostPlatform.system}.t3code-bin;
+    t3 = lib.getExe t3code;
   in {
-    environment.systemPackages = [pkgs-unstable.t3code];
+    environment.systemPackages = [t3code];
 
     # T3's browser downloads a generic chrome-headless-shell binary, run it via nix-ld
     programs.nix-ld = {

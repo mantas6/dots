@@ -1,7 +1,7 @@
 {...}: {
   flake.modules.nixos."collections-desktop" = {
+    self,
     pkgs,
-    pkgs-unstable,
     ...
   }: {
     environment.systemPackages = with pkgs; [
@@ -34,7 +34,8 @@
       zathura
       qrencode
 
-      pkgs-unstable.t3code
+      self.packages.${pkgs.stdenv.hostPlatform.system}.t3code-bin
+      self.packages.${pkgs.stdenv.hostPlatform.system}.t3code-desktop-bin
     ];
   };
 }
