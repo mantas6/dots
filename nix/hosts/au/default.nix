@@ -15,7 +15,7 @@
         disks-efi
         jobs-os-upgrade-desktop
         services-ollama
-        agents-ai-user
+        agents-t3code-v2
       ])
       ++ [./_hardware.nix];
 

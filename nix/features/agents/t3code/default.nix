@@ -1,4 +1,4 @@
-{self, ...}: {
+{...}: {
   flake.modules.nixos."agents-t3code" = {
     lib,
     config,
@@ -8,7 +8,7 @@
     zsh = lib.getExe config.users.users.mantas.shell;
     t3 = "${pkgs-unstable.t3code}/bin/t3";
   in {
-    imports = [self.modules.nixos."agents-t3code-browser"];
+    imports = [./_browser.nix];
 
     environment.systemPackages = [pkgs-unstable.t3code];
 

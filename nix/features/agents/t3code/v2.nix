@@ -1,11 +1,7 @@
-{
-  self,
-  inputs,
-  ...
-}: {
+{inputs, ...}: {
   # Dedicated unprivileged user for coding agents, with its own T3 Code server.
   # The home is managed by hjem instead of a dots checkout.
-  flake.modules.nixos."agents-ai-user" = {
+  flake.modules.nixos."agents-t3code-v2" = {
     lib,
     config,
     pkgs-unstable,
@@ -15,7 +11,7 @@
     home = "/home/${user}";
     port = 3774;
 
-    agents = builtins.readFile ../../../etc/AGENTS.md;
+    agents = builtins.readFile ../../../../etc/AGENTS.md;
 
     shell = lib.getExe config.users.users.${user}.shell;
     t3 = "${pkgs-unstable.t3code}/bin/t3";
@@ -28,7 +24,7 @@
   in {
     imports = [
       inputs.hjem.nixosModules.default
-      self.modules.nixos."agents-t3code-browser"
+      ./_browser.nix
     ];
 
     users.groups.${user} = {};
@@ -55,8 +51,8 @@
     hjem.users.${user}.files = {
       ".claude/CLAUDE.md".text = agents;
       ".codex/AGENTS.md".text = agents;
-      ".config/git/config".text = builtins.readFile ../../../home/.config/git/config;
-      ".config/git/ignore".text = builtins.readFile ../../../home/.config/git/ignore;
+      ".config/git/config".text = builtins.readFile ../../../../home/.config/git/config;
+      ".config/git/ignore".text = builtins.readFile ../../../../home/.config/git/ignore;
     };
 
     systemd.services.t3code-ai = {
