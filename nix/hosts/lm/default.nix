@@ -13,10 +13,9 @@
         base
         base-home
         disks-normal
-        hardware-nvidia-headless
-        containers-chatterbox
+        containers-chatterbox-rocm
         jobs-os-upgrade-desktop
-        services-ollama
+        services-ollama-rocm
         services-tailscale
         services-voicedm
       ])
@@ -34,6 +33,13 @@
       "http://localhost:11434"
       "http://au:11434"
       "http://w:11434"
+    ];
+
+    # The local Chatterbox first, then the one on `au`; each session picks its
+    # voice server in Settings, and one that is down is named when a call needs it
+    services.voicedm.chatterboxUrls = [
+      "http://localhost:8004"
+      "http://au:8004"
     ];
 
     system.stateVersion = "26.05";
