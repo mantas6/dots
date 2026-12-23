@@ -1,7 +1,7 @@
-# gauge-web instrument cluster on the gaming host: dashboard for the LAN on
-# http://<host>:8500, its BeamNG mod copied into the native build's user folder
+# gauge-web instrument cluster for BeamNG.drive on the gaming host: dashboard
+# for the LAN on http://<host>:8500, its mod copied into the game's user folder
 {inputs, ...}: {
-  flake.modules.nixos."integrations-beamng-gauge-web" = {config, ...}: {
+  flake.modules.nixos."services-beamng-gauge" = {config, ...}: {
     imports = [
       inputs.gauge-web.nixosModules.default
       inputs.hjem.nixosModules.default
