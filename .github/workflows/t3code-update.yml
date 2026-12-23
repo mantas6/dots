@@ -30,7 +30,7 @@ jobs:
         uses: cachix/install-nix-action@v31
 
       - name: Pin the latest release
-        run: .github/scripts/update-t3code.sh
+        run: .github/scripts/update-t3code.bash
 
       - name: Run flake check
         run: nix flake check --all-systems
