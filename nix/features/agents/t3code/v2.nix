@@ -55,7 +55,7 @@
       ".config/git/ignore".text = builtins.readFile ../../../../home/.config/git/ignore;
     };
 
-    systemd.services.t3code-ai = {
+    systemd.services.t3code = {
       description = "T3 Code server (${user})";
       wantedBy = ["multi-user.target"];
       after = ["network-online.target"];
