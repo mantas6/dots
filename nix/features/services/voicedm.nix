@@ -1,6 +1,6 @@
 # Hands-free voice conversation with a local LLM in the browser
 # Expects Ollama and Chatterbox on the same host (`services-ollama`,
-# `containers-chatterbox`)
+# `containers-chatterbox-cpu` or `containers-chatterbox-rocm`)
 {inputs, ...}: {
   flake.modules.nixos."services-voicedm" = {
     lib,
