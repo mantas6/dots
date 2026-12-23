@@ -18,6 +18,9 @@
       xdg.data.files."BeamNG/BeamNG.drive/current/mods/gaugeweb.zip" = {
         type = "copy";
         source = config.services.gauge-web.modPackage;
+        # A build output: replace local edits instead of failing the switch
+        # or leaving a .backup- copy in mods/ for the game to load
+        clobber = true;
       };
     };
   };
