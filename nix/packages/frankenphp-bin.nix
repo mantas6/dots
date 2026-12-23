@@ -27,13 +27,14 @@
       stdenv.mkDerivation (finalAttrs: {
         pname = "frankenphp-bin";
         # Upstream rebuilds and re-uploads (--clobber) the *latest* release's
-        # binaries nightly, so its hash drifts daily. Pin a superseded release,
-        # whose assets are frozen.
-        version = "1.14.1";
+        # binaries nightly, so its hash drifts daily. Prefer a superseded release,
+        # whose assets are frozen. 1.14.2 is still the latest (needed for PHP
+        # 8.6.1): if its hash stops matching, re-prefetch or move to 1.14.3.
+        version = "1.14.2";
 
         src = fetchurl {
           url = "https://github.com/php/frankenphp/releases/download/v${finalAttrs.version}/frankenphp-linux-x86_64-gnu";
-          hash = "sha256-GzgarnBvbDnAw/ENGVx6Nak8Qj4MiJC+NUYHiWcrXDA=";
+          hash = "sha256-wAKb9PfnncvKVXG34+MI2wBkyLnBtmxDMyfVjfjWQDo=";
         };
 
         dontUnpack = true;
