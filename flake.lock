@@ -86,11 +86,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798016024,
-        "narHash": "sha256-1JBt3rIk8vyLNPJo64YKw05S2+vNtmkqK9pxK6exMLk=",
+        "lastModified": 1798017350,
+        "narHash": "sha256-VOjkk0suisYLZjZx301PiHaMqCpFZEBD99LVsZVQsL4=",
         "owner": "mantas6",
         "repo": "gauge-web",
-        "rev": "0fabfcd3708f1e029017846f4179a91d9265c848",
+        "rev": "3626af1ecba8fca75c26481276851257926b1fae",
         "type": "github"
       },
       "original": {
