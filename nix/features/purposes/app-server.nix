@@ -21,7 +21,7 @@
     # - upload_max_filesize / post_max_size (defaults are 2M)
     # - memory_limit (default 128M may be tight)
 
-    php = pkgs.php85;
+    php = pkgs.php86;
 
     phpConfigured = php.buildEnv {
       # pdo, pdo_sqlite, mbstring, bcmath, curl, zip, intl, pcntl, posix are
@@ -31,14 +31,24 @@
         all,
       }:
         enabled
-        ++ (with all; [
-          redis
-        ]);
+        ++ [
+          # nixpkgs' 6.3.0 is marked broken on PHP 8.6; 6.4.0 supports it.
+          (all.redis.overrideAttrs (old: rec {
+            version = "6.4.0";
+            src = pkgs.fetchFromGitHub {
+              owner = "phpredis";
+              repo = "phpredis";
+              tag = version;
+              hash = "sha256-ctqhD9/lRXic8VW67M2YQ9GpMMW+kCUV3+hckRFmvhY=";
+            };
+            meta = old.meta // {broken = false;};
+          }))
+        ];
 
       extraConfig = phpIniExtra;
     };
 
-    # Upstream's prebuilt release (embedded PHP 8.5 with its own extensions),
+    # Upstream's prebuilt release (embedded PHP 8.6 with its own extensions),
     # patched for NixOS; see nix/packages/frankenphp-bin.nix. Octane looks on
     # PATH before base_path, so it never downloads its own unpatched binary.
     frankenphp = self.packages.${pkgs.stdenv.hostPlatform.system}.frankenphp-bin.override {
