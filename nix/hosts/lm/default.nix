@@ -13,10 +13,10 @@
         base
         base-home
         disks-normal
-        hardware-nvidia-headless
         containers-chatterbox
         jobs-os-upgrade-desktop
         services-ollama
+        services-ollama-rocm
         services-tailscale
         services-voicedm
       ])

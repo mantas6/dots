@@ -1,10 +1,14 @@
 {...}: {
-  flake.modules.nixos."services-ollama" = {pkgs-unstable, ...}: {
+  flake.modules.nixos."services-ollama" = {
+    pkgs-unstable,
+    lib,
+    ...
+  }: {
     services.ollama = {
       enable = true;
       host = "0.0.0.0";
       openFirewall = true;
-      package = pkgs-unstable.ollama-cpu;
+      package = lib.mkDefault pkgs-unstable.ollama-cpu;
       # Quantized KV cache needs flash attention; q8_0 cache keeps memory use
       # low with a large context
       environmentVariables = {
@@ -21,5 +25,13 @@
       Restart = "always";
       RestartSec = "5s";
     };
+  };
+
+  # Runs models on an AMD GPU through ROCm; use together with `services-ollama`.
+  # The in-kernel amdgpu driver is enough. nixpkgs builds ROCm kernels for
+  # most recent cards (RX 7600 included); others may need
+  # `services.ollama.rocmOverrideGfx`
+  flake.modules.nixos."services-ollama-rocm" = {pkgs-unstable, ...}: {
+    services.ollama.package = pkgs-unstable.ollama-rocm;
   };
 }

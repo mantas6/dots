@@ -17,20 +17,21 @@
 
     console.font = "ter-732n";
 
+    fonts.packages = [pkgs.nerd-fonts.anonymice];
+
+    # kmscon's hwaccel no longer enables this implicitly
+    hardware.graphics.enable = true;
+
     services.kmscon = {
       enable = true;
-      hwRender = true;
-      fonts = [
-        {
-          name = "AnonymicePro Nerd Font Mono";
-          package = pkgs.nerd-fonts.anonymice;
-        }
-      ];
-      extraConfig = ''
-        font-engine=pango
-        font-size=30
-        dpms-timeout=0
-      '';
+      config = {
+        drm = true;
+        hwaccel = true;
+        font-name = "AnonymicePro Nerd Font Mono";
+        font-engine = "pango";
+        font-size = 30;
+        dpms-timeout = 0;
+      };
     };
 
     boot.blacklistedKernelModules = ["psmouse"];
