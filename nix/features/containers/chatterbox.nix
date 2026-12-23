@@ -1,7 +1,8 @@
 # Chatterbox Turbo TTS served over the network, started on demand
-# Runs on an AMD GPU through ROCm; the in-kernel amdgpu driver is enough
+# Runs on the CPU; add `containers-chatterbox-rocm` for an AMD GPU
 {...}: {
   flake.modules.nixos."containers-chatterbox" = {
+    lib,
     pkgs,
     config,
     ...
@@ -12,26 +13,15 @@
     idleTime = "15min";
   in {
     virtualisation.oci-containers.containers.chatterbox = {
-      # Pinned build of `main-rocm` (PyTorch 2.5.1 on ROCm 6.1, defaults to Turbo)
-      image = "ghcr.io/devnen/chatterbox-tts-server:sha-f9fb21c-rocm";
+      # Pinned build of `main-cpu` (defaults to Turbo)
+      image = lib.mkDefault "ghcr.io/devnen/chatterbox-tts-server:sha-f9fb21c-cpu";
 
       # Started by the socket proxy, not at boot
       autoStart = false;
 
       ports = ["127.0.0.1:${toString backendPort}:8004"];
 
-      # ROCm compute (kfd) and render nodes; the container runs as root, so
-      # host video/render group membership is not needed
-      devices = ["/dev/kfd" "/dev/dri"];
-      extraOptions = ["--security-opt=seccomp=unconfined"];
-
-      environment = {
-        HF_HUB_ENABLE_HF_TRANSFER = "1";
-        # The RX 7600 (gfx1102) has no kernels in the ROCm build; run it as
-        # gfx1100. Other cards may need another value, e.g. "10.3.0" for an
-        # RX 6600/6700, or none at all
-        HSA_OVERRIDE_GFX_VERSION = "11.0.0";
-      };
+      environment.HF_HUB_ENABLE_HF_TRANSFER = "1";
 
       volumes = [
         "${dataDir}/hf_cache:/app/hf_cache"
@@ -43,12 +33,12 @@
 
     systemd.services.docker-chatterbox = {
       unitConfig = {
-        # Stop (and free VRAM) once the proxy no longer needs it
+        # Stop (and free memory) once the proxy no longer needs it
         StopWhenUnneeded = true;
 
-        # A model that cannot load (bad download, VRAM taken) fails the
+        # A model that cannot load (bad download, memory taken) fails the
         # readiness probe; stop retrying after a few attempts instead of
-        # churning the GPU on every incoming connection
+        # reloading it on every incoming connection
         StartLimitIntervalSec = "10min";
         StartLimitBurst = 3;
       };
@@ -92,5 +82,23 @@
     };
 
     networking.firewall.allowedTCPPorts = [port];
+  };
+  # Runs on an AMD GPU through ROCm; use together with `containers-chatterbox`.
+  # The in-kernel amdgpu driver is enough
+  flake.modules.nixos."containers-chatterbox-rocm" = {...}: {
+    virtualisation.oci-containers.containers.chatterbox = {
+      # Pinned build of `main-rocm` (PyTorch 2.5.1 on ROCm 6.1, defaults to Turbo)
+      image = "ghcr.io/devnen/chatterbox-tts-server:sha-f9fb21c-rocm";
+
+      # ROCm compute (kfd) and render nodes; the container runs as root, so
+      # host video/render group membership is not needed
+      devices = ["/dev/kfd" "/dev/dri"];
+      extraOptions = ["--security-opt=seccomp=unconfined"];
+
+      # The RX 7600 (gfx1102) has no kernels in the ROCm build; run it as
+      # gfx1100. Other cards may need another value, e.g. "10.3.0" for an
+      # RX 6600/6700, or none at all
+      environment.HSA_OVERRIDE_GFX_VERSION = "11.0.0";
+    };
   };
 }

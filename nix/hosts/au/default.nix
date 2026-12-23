@@ -13,6 +13,7 @@
         base
         base-home
         disks-efi
+        containers-chatterbox
         jobs-os-upgrade-desktop
         services-ollama
       ])

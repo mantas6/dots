@@ -14,6 +14,7 @@
         base-home
         disks-normal
         containers-chatterbox
+        containers-chatterbox-rocm
         jobs-os-upgrade-desktop
         services-ollama
         services-ollama-rocm
