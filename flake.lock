@@ -79,6 +79,26 @@
         "type": "github"
       }
     },
+    "gauge-web": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798017350,
+        "narHash": "sha256-VOjkk0suisYLZjZx301PiHaMqCpFZEBD99LVsZVQsL4=",
+        "owner": "mantas6",
+        "repo": "gauge-web",
+        "rev": "3626af1ecba8fca75c26481276851257926b1fae",
+        "type": "github"
+      },
+      "original": {
+        "owner": "mantas6",
+        "repo": "gauge-web",
+        "type": "github"
+      }
+    },
     "hermes-agent": {
       "inputs": {
         "flake-parts": "flake-parts_2",
@@ -109,11 +129,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797908924,
-        "narHash": "sha256-olKRa9I/qbBn7Al2xLxLUNc4Bv+vYikOXwHlxkswUTw=",
+        "lastModified": 1796609731,
+        "narHash": "sha256-Mg1C5oy6BBuDm9rPtVSLp0MtwaAvqhRV6kK5SMXQ1MU=",
         "owner": "feel-co",
         "repo": "hjem",
-        "rev": "30de372598c69d4e9e60d8dc475b94ade5374f6d",
+        "rev": "1b32026163d76a9a4c7825aaf0f1a350babb21d3",
         "type": "github"
       },
       "original": {
@@ -322,6 +342,7 @@
         "agenix": "agenix",
         "disko": "disko",
         "flake-parts": "flake-parts",
+        "gauge-web": "gauge-web",
         "hermes-agent": "hermes-agent",
         "hjem": "hjem",
         "import-tree": "import-tree",

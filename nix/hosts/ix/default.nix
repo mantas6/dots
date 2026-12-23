@@ -15,14 +15,13 @@
         disks-normal
         hardware-amd
 
-        jobs-os-upgrade-desktop
-
         collections-desktop
         collections-develop
         progs-shell
         progs-gaming
         # services-printing
         services-docker
+        services-beamng-gauge
         integrations-beamng-server
         services-sat-backups
       ])
