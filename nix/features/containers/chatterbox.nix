@@ -25,10 +25,13 @@
       devices = ["/dev/kfd" "/dev/dri"];
       extraOptions = ["--security-opt=seccomp=unconfined"];
 
-      # Cards the ROCm build has no kernels for need HSA_OVERRIDE_GFX_VERSION set
-      # from the host config, e.g. "10.3.0" for an RX 6600/6700 or "11.0.0" for
-      # an RX 7600
-      environment.HF_HUB_ENABLE_HF_TRANSFER = "1";
+      environment = {
+        HF_HUB_ENABLE_HF_TRANSFER = "1";
+        # The RX 7600 (gfx1102) has no kernels in the ROCm build; run it as
+        # gfx1100. Other cards may need another value, e.g. "10.3.0" for an
+        # RX 6600/6700, or none at all
+        HSA_OVERRIDE_GFX_VERSION = "11.0.0";
+      };
 
       volumes = [
         "${dataDir}/hf_cache:/app/hf_cache"
