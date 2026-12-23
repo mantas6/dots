@@ -10,6 +10,8 @@
     backendPort = 18004;
     dataDir = "/var/lib/chatterbox";
     idleTime = "15min";
+    # About 3.4GB right after start
+    memoryLimit = "8g";
   in {
     virtualisation.oci-containers.containers.chatterbox = {
       # Pinned build of `main-rocm` (PyTorch 2.5.1 on ROCm 6.1, defaults to Turbo)
@@ -24,6 +26,14 @@
       # host video/render group membership is not needed
       devices = ["/dev/kfd" "/dev/dri"];
       extraOptions = ["--security-opt=seccomp=unconfined"];
+
+      # The server's memory grows with use and is never given back. Past the
+      # limit the container is killed and the unit starts it again, instead
+      # of the host running out of memory. Same value for swap: no swapping
+      extraOptions = [
+        "--memory=${memoryLimit}"
+        "--memory-swap=${memoryLimit}"
+      ];
 
       environment = {
         HF_HUB_ENABLE_HF_TRANSFER = "1";
