@@ -21,6 +21,7 @@
         progs-gaming
         # services-printing
         services-docker
+        services-beamng-gauge
         integrations-beamng-server
         services-sat-backups
       ])

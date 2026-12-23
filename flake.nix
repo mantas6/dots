@@ -20,6 +20,15 @@
       url = "github:mantas6/voicedm";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    gauge-web = {
+      url = "github:mantas6/gauge-web";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    hjem = {
+      url = "github:feel-co/hjem";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     flake-parts.url = "github:hercules-ci/flake-parts";
     import-tree.url = "github:vic/import-tree";
