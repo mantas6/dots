@@ -15,7 +15,7 @@
         disks-efi
         containers-chatterbox-cpu
         jobs-os-upgrade-desktop
-        services-ollama
+        services-ollama-cpu
       ])
       ++ [./_hardware.nix];
 
