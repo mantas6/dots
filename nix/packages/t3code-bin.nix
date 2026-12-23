@@ -1,7 +1,7 @@
 {...}: {
   perSystem = {pkgs, ...}: let
     # Upstream's prebuilt release, patched to run on NixOS. nixpkgs builds from
-    # source and lags weeks behind; the flake-update workflow bumps the JSON.
+    # source and lags weeks behind; the t3code-update workflow bumps the JSON.
     release = builtins.fromJSON (builtins.readFile ./t3code-bin.json);
     inherit (release) version;
     base = "https://github.com/pingdotgg/t3code/releases/download/v${version}";

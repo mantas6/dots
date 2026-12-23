@@ -33,12 +33,6 @@ jobs:
       - name: Update the flake
         run: nix flake update
 
-      # Prebuilt release packages pin their version and hash outside flake.lock.
-      # A failed lookup only skips this bump, not the flake.lock one
-      - name: Update T3 Code
-        continue-on-error: true
-        run: .github/scripts/update-t3code.sh
-
       - name: Run flake check
         run: nix flake check --all-systems
 
@@ -55,10 +49,10 @@ jobs:
       - name: Commit changes
         uses: stefanzweifel/git-auto-commit-action@v7
         with:
-          commit_message: Bump flake.lock and pinned packages
+          commit_message: Bump flake.lock
           branch: main
           commit_options: '--no-verify --signoff'
-          file_pattern: flake.lock nix/packages/t3code-bin.json
+          file_pattern: flake.lock
           commit_user_name: Flake Bot # defaults to "GitHub Actions"
           commit_author: Flake Bot <actions@github.com> # defaults to author of the commit that triggered the run
           skip_dirty_check: false

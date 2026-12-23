@@ -1,0 +1,58 @@
+name: T3 Code update
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+
+  workflow_dispatch:
+
+# Shared with the other update workflows so their pushes to main never race
+concurrency:
+  group: push-to-main
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Install Nix
+        uses: cachix/install-nix-action@v31
+
+      - name: Pin the latest release
+        run: .github/scripts/update-t3code.sh
+
+      - name: Run flake check
+        run: nix flake check --all-systems
+
+      - name: Configure push authentication
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          git config --local http.https://github.com/.extraheader "AUTHORIZATION: basic $auth"
+
+      - name: Rebase on latest main
+        run: git pull --rebase --autostash origin main
+
+      - name: Commit changes
+        uses: stefanzweifel/git-auto-commit-action@v7
+        with:
+          commit_message: Bump T3 Code
+          branch: main
+          commit_options: '--no-verify --signoff'
+          file_pattern: nix/packages/t3code-bin.json
+          commit_user_name: T3 Code Bot # defaults to "GitHub Actions"
+          commit_author: T3 Code Bot <actions@github.com> # defaults to author of the commit that triggered the run
+          skip_dirty_check: false
+          skip_fetch: true
