@@ -80,13 +80,17 @@
       }
     },
     "gauge-web": {
-      "flake": false,
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
       "locked": {
-        "lastModified": 1796884514,
-        "narHash": "sha256-Iuc4uZTr/5iAWFcu+IlrhJcvC65KcbZjEvbsyA9wp0Y=",
+        "lastModified": 1798016024,
+        "narHash": "sha256-1JBt3rIk8vyLNPJo64YKw05S2+vNtmkqK9pxK6exMLk=",
         "owner": "mantas6",
         "repo": "gauge-web",
-        "rev": "39a9701cb2744a311239b0b484c3d982537d3a99",
+        "rev": "0fabfcd3708f1e029017846f4179a91d9265c848",
         "type": "github"
       },
       "original": {
