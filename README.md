@@ -99,6 +99,22 @@ Run the script again to continue setup:
 rebuild-macos-env init
 ```
 
+### Scheduler
+
+[mac-scheduler](https://github.com/mantas6/mac-scheduler) runs timers and services from `~/.config/mac-scheduler/config.toml` under the login shell. Install or update it and register it as a login service (no root needed):
+
+```sh
+rebuild-macos-env scheduler
+```
+
+After editing the config:
+
+```sh
+mac-scheduler validate
+mac-scheduler reload
+mac-scheduler status
+```
+
 ### Brew
 
 Update all packages:

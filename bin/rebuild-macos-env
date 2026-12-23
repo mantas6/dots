@@ -160,6 +160,18 @@ fn-misc() {
     )
 }
 
+fn-scheduler() {
+    (
+        export GOPRIVATE='github.com/mantas6/*'
+
+        go install github.com/mantas6/mac-scheduler/cmd/mac-scheduler@latest
+    ) || return 1
+
+    # Called by full path: a fresh GOPATH/bin is not on PATH until the next login.
+    # Registers a LaunchAgent for the current user, no root needed
+    "$(go env GOPATH)/bin/mac-scheduler" install
+}
+
 fn-docker() {
     colima start --cpu 10 --memory 8 --disk 80
 
@@ -198,6 +210,7 @@ fn-init() {
     fn-node
     fn-php
     fn-misc
+    fn-scheduler
     fn-defaults
     fn-fastfetch
     # fn-docker
