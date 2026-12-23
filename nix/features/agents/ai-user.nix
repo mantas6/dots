@@ -7,7 +7,7 @@
   # The home is managed by hjem instead of a dots checkout.
   flake.modules.nixos."agents-ai-user" = {
     lib,
-    pkgs,
+    config,
     pkgs-unstable,
     ...
   }: let
@@ -17,7 +17,7 @@
 
     agents = builtins.readFile ../../../etc/AGENTS.md;
 
-    bash = lib.getExe pkgs.bashInteractive;
+    shell = lib.getExe config.users.users.${user}.shell;
     t3 = "${pkgs-unstable.t3code}/bin/t3";
 
     pkgs-unstable-unfree = import inputs.nixpkgs-unstable {
@@ -69,7 +69,7 @@
         User = user;
         Group = user;
         # Login shell picks up the per-user package profile on PATH
-        ExecStart = "${bash} -lc 'exec ${t3} serve --mode web --port ${toString port} --host 0.0.0.0 --no-browser'";
+        ExecStart = "${shell} -lc 'exec ${t3} serve --mode web --port ${toString port} --host 0.0.0.0 --no-browser'";
         WorkingDirectory = home;
         Restart = "always";
         RestartSec = 2;
