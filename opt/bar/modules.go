@@ -39,6 +39,27 @@ func cpuTemp(res json.RawMessage) *Part {
 	return &Part{Icon: "󰏈", Value: fmt.Sprintf("%.0fC", temp)}
 }
 
+func gpuTemp(res json.RawMessage) *Part {
+	var gpus []GpuResult
+	if err := json.Unmarshal(res, &gpus); err != nil {
+		return nil
+	}
+
+	var maxTemp *float64
+
+	for _, gpu := range gpus {
+		if gpu.Temperature != nil && (maxTemp == nil || *gpu.Temperature > *maxTemp) {
+			maxTemp = gpu.Temperature
+		}
+	}
+
+	if maxTemp == nil {
+		return nil
+	}
+
+	return &Part{Icon: "󰢮", Value: fmt.Sprintf("%.0fC", math.Round(*maxTemp))}
+}
+
 func memoryUsage(res json.RawMessage) *Part {
 	var mem MemoryResult
 	if err := json.Unmarshal(res, &mem); err != nil {
@@ -241,19 +262,33 @@ func volume(res json.RawMessage) *Part {
 		return nil
 	}
 
+	// Prefer the default sink, which is what the volume keys control. The
+	// "active" flag alone is unreliable: since fastfetch 2.71 it is inverted
+	// for PulseAudio ports with jack detection.
+	var fallback *SoundResult
 	for _, dev := range raw {
 		var p SoundResult
 		if err := json.Unmarshal(dev, &p); err != nil {
 			continue
 		}
 
-		if !slices.Contains(p.Type, "active") {
-			continue
+		if slices.Contains(p.Type, "main") {
+			return soundPart(p)
 		}
 
-		return &Part{Icon: "󰕾", Value: fmt.Sprintf("%v%%", p.Volume)}
+		if fallback == nil && slices.Contains(p.Type, "active") {
+			fallback = &p
+		}
+	}
+
+	if fallback != nil {
+		return soundPart(*fallback)
 	}
 	return nil
+}
+
+func soundPart(p SoundResult) *Part {
+	return &Part{Icon: "󰕾", Value: fmt.Sprintf("%v%%", p.Volume)}
 }
 
 func bluetoothBattery(res json.RawMessage) *Part {

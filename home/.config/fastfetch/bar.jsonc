@@ -12,6 +12,10 @@
             "showPeCoreCount": true,
             "temp": true
         },
+        {
+            "type": "gpu",
+            "temp": true
+        },
         "disk",
         // "diskio",
         "battery",

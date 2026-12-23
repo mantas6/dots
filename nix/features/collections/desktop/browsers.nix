@@ -1,5 +1,16 @@
 {...}: {
   flake.modules.nixos."collections-desktop" = {pkgs, ...}: {
+    # A page can crash the GPU process (failed dmabuf import on amdgpu); after
+    # three crashes Chromium stays in software rendering until restarted.
+    # Overlay so every pkgs.chromium on the host gets the flag.
+    nixpkgs.overlays = [
+      (_: prev: {
+        chromium = prev.chromium.override {
+          commandLineArgs = ["--disable-gpu-process-crash-limit"];
+        };
+      })
+    ];
+
     environment.systemPackages = with pkgs; [
       # (chromium.override {enableWideVine = true;})
       chromium

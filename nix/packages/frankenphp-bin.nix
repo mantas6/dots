@@ -2,7 +2,7 @@
   perSystem = {pkgs, ...}: {
     # Upstream's prebuilt FrankenPHP release (embedded ZTS PHP, glibc build),
     # patched to run on NixOS. Hydra only caches nixpkgs' frankenphp against
-    # php84, so this is the cheap way to run it on PHP 8.5. Callers add their
+    # php84, so this is the cheap way to run it on PHP 8.6. Callers add their
     # PHP ini via `.override {phpExtraConfig = "...";}`.
     packages.frankenphp-bin = pkgs.callPackage ({
       lib,
@@ -29,11 +29,11 @@
         # Upstream rebuilds and re-uploads (--clobber) the *latest* release's
         # binaries nightly, so its hash drifts daily. Pin a superseded release,
         # whose assets are frozen.
-        version = "1.13.6";
+        version = "1.14.1";
 
         src = fetchurl {
           url = "https://github.com/php/frankenphp/releases/download/v${finalAttrs.version}/frankenphp-linux-x86_64-gnu";
-          hash = "sha256-b6sJDnjCstoLqAh3ET8k0xuDGl7L63LqBp3Un15cMXQ=";
+          hash = "sha256-GzgarnBvbDnAw/ENGVx6Nak8Qj4MiJC+NUYHiWcrXDA=";
         };
 
         dontUnpack = true;

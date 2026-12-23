@@ -50,3 +50,63 @@ func TestUptimeInvalidJSON(t *testing.T) {
 		t.Errorf("uptime returned %+v for invalid JSON, want nil", got)
 	}
 }
+
+func TestGpuTemp(t *testing.T) {
+	cases := []struct {
+		name string
+		json string
+		want string
+	}{
+		{"single", `[{"temperature":54.6}]`, "55C"},
+		{"hottest of many", `[{"temperature":41.2},{"temperature":null},{"temperature":67.4}]`, "67C"},
+		{"no sensor", `[{"temperature":null}]`, ""},
+		{"no gpus", `[]`, ""},
+		{"invalid", `[{"temperature":`, ""},
+	}
+
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			got := gpuTemp(json.RawMessage(tc.json))
+			if tc.want == "" {
+				if got != nil {
+					t.Errorf("gpuTemp = %+v, want nil", got)
+				}
+				return
+			}
+			if got == nil || got.Value != tc.want {
+				t.Errorf("gpuTemp = %+v, want %q", got, tc.want)
+			}
+		})
+	}
+}
+
+func TestVolume(t *testing.T) {
+	cases := []struct {
+		name string
+		json string
+		want string
+	}{
+		{"main only", `[{"type":["main"],"volume":40}]`, "40%"},
+		{"main and active", `[{"type":["main","active"],"volume":55}]`, "55%"},
+		{"main wins over active", `[{"type":["active"],"volume":10},{"type":["main"],"volume":70}]`, "70%"},
+		{"active fallback", `[{"type":[],"volume":10},{"type":["active"],"volume":30}]`, "30%"},
+		{"neither", `[{"type":[],"volume":10}]`, ""},
+		{"no devices", `[]`, ""},
+		{"invalid", `[{"type":`, ""},
+	}
+
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			got := volume(json.RawMessage(tc.json))
+			if tc.want == "" {
+				if got != nil {
+					t.Errorf("volume = %+v, want nil", got)
+				}
+				return
+			}
+			if got == nil || got.Value != tc.want {
+				t.Errorf("volume = %+v, want %q", got, tc.want)
+			}
+		})
+	}
+}
