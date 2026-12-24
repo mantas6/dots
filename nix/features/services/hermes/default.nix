@@ -26,9 +26,8 @@
           name = "hermes-session-reset-policy";
           owner = "fastfinge";
           repo = "hermes-session-reset-policy";
-          # Skip slash commands so /new after an idle boundary resets only once.
-          rev = "48391fb352f8546ea1fb4fa80490653c285f5063";
-          hash = "sha256-sEoSnALK1CdJ4N9sFC/tMvMuP4z/0lLE7x9YFOWEynw=";
+          rev = "2e25955be746da53f3923f3f335deeae5935e701";
+          hash = "sha256-qY2NbvAtdLDGXfqA5D6ONYFRWYvZuBmf5yb/IYTWvrw=";
         })
       ];
 

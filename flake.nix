@@ -3,6 +3,7 @@
 
   inputs = {
     nixpkgs-unstable.url = "nixpkgs/nixpkgs-unstable";
+
     nixpkgs.url = "nixpkgs/nixos-26.11";
 
     disko = {
@@ -16,10 +17,12 @@
     };
 
     hermes-agent.url = "github:NousResearch/hermes-agent";
+
     voicedm = {
       url = "github:mantas6/voicedm";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
     gauge-web = {
       url = "github:mantas6/gauge-web";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -31,6 +34,7 @@
     };
 
     flake-parts.url = "github:hercules-ci/flake-parts";
+
     import-tree.url = "github:vic/import-tree";
   };
 

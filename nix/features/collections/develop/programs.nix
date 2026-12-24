@@ -18,7 +18,7 @@
 
     agenix = inputs.agenix.packages.${pkgs-unstable.stdenv.hostPlatform.system}.default;
 
-    phpConfigured = pkgs-unstable.php86.buildEnv {
+    phpConfigured = pkgs-unstable.php85.buildEnv {
       extraConfig = "memory_limit = 2G";
     };
   in {
