@@ -32,9 +32,12 @@
     services.caddy = {
       enable = true;
       environmentFile = config.age.secrets.beamng-env.path;
+      # Private and loopback clients only (private_ranges: 10/8, 172.16/12,
+      # 192.168/16, 127/8, fd00::/8, ::1): no fixed LAN subnet to keep in step,
+      # and ix can call itself by name, which resolves to loopback
       virtualHosts."http://:${toString port}".extraConfig = ''
         @describe {
-          remote_ip 10.0.1.0/24
+          remote_ip private_ranges
           path /describe /describe/*
         }
 
@@ -43,7 +46,7 @@
         }
 
         @authorized {
-          remote_ip 10.0.1.0/24
+          remote_ip private_ranges
           header Authorization "Bearer {$BEAMNG_TOKEN}"
         }
 
