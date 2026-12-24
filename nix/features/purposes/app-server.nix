@@ -1,6 +1,5 @@
 {...}: {
   flake.modules.nixos."purposes-app-server" = {
-    self,
     config,
     pkgs,
     ...
@@ -21,38 +20,21 @@
     # - upload_max_filesize / post_max_size (defaults are 2M)
     # - memory_limit (default 128M may be tight)
 
-    php = pkgs.php86;
+    # nixpkgs' frankenphp is built against a ZTS, embeddable variant of the
+    # default PHP and cached by Hydra. The CLI uses that same PHP so both share
+    # one set of extensions and ini, and a flake update moves them together.
+    frankenphp = pkgs.frankenphp;
 
-    phpConfigured = php.buildEnv {
+    phpConfigured = frankenphp.php.buildEnv {
       # pdo, pdo_sqlite, mbstring, bcmath, curl, zip, intl, pcntl, posix are
       # already part of the default extension set.
       extensions = {
         enabled,
         all,
       }:
-        enabled
-        ++ [
-          # nixpkgs' 6.3.0 is marked broken on PHP 8.6; 6.4.0 supports it.
-          (all.redis.overrideAttrs (old: rec {
-            version = "6.4.0";
-            src = pkgs.fetchFromGitHub {
-              owner = "phpredis";
-              repo = "phpredis";
-              tag = version;
-              hash = "sha256-ctqhD9/lRXic8VW67M2YQ9GpMMW+kCUV3+hckRFmvhY=";
-            };
-            meta = old.meta // {broken = false;};
-          }))
-        ];
+        enabled ++ [all.redis];
 
       extraConfig = phpIniExtra;
-    };
-
-    # Upstream's prebuilt release (embedded PHP 8.6 with its own extensions),
-    # patched for NixOS; see nix/packages/frankenphp-bin.nix. Octane looks on
-    # PATH before base_path, so it never downloads its own unpatched binary.
-    frankenphp = self.packages.${pkgs.stdenv.hostPlatform.system}.frankenphp-bin.override {
-      phpExtraConfig = phpIniExtra;
     };
 
     phpEnv = with pkgs; [
@@ -212,7 +194,9 @@
       // {
         # The admin port is moved off 2019, which the system Caddy already uses.
         # The php CLI's wrapper exports PHP_INI_SCAN_DIR, which the spawned
-        # frankenphp inherits; its own wrapper pins its ini dir so that doesn't leak in.
+        # frankenphp inherits (its wrapper only sets a default), so the workers
+        # get the CLI's extensions and ini. Octane looks on PATH before
+        # base_path, so it never downloads its own binary.
         path = [phpConfigured frankenphp] ++ serviceTools;
 
         script = "php artisan octane:start --server=frankenphp --host=127.0.0.1 --port=8000 --admin-port=2020 --workers=8 --max-requests=500";
