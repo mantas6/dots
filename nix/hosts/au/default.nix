@@ -17,6 +17,7 @@
         jobs-os-upgrade-desktop
         services-ollama-cpu
         agents-t3code-v2
+        agents-cli-proxy-api
       ])
       ++ [./_hardware.nix];
 
