@@ -9,14 +9,6 @@
     mods = ["describe" "small_fueltanks"];
     packages = inputs.beamng.packages.${pkgs.stdenv.hostPlatform.system};
   in {
-    imports = [
-      # The key lets several features import it, loading it once per host
-      {
-        key = "hjem";
-        imports = [inputs.hjem.nixosModules.default];
-      }
-    ];
-
     # Copies, not store symlinks, so the game reads them like any other mod
     hjem.users.mantas = {
       enable = true;

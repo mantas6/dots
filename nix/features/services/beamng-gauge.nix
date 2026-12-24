@@ -2,14 +2,7 @@
 # for the LAN on http://<host>:8500, its mod copied into the game's user folder
 {inputs, ...}: {
   flake.modules.nixos."services-beamng-gauge" = {config, ...}: {
-    imports = [
-      inputs.beamng.nixosModules.gauge-web
-      # The key lets several features import it, loading it once per host
-      {
-        key = "hjem";
-        imports = [inputs.hjem.nixosModules.default];
-      }
-    ];
+    imports = [inputs.beamng.nixosModules.gauge-web];
 
     services.gauge-web = {
       enable = true;
