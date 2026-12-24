@@ -11,6 +11,7 @@
     ...
   }: let
     inherit (import ./_vars.nix) port describePort;
+    lan = import ../../../_lib/lan.nix;
     home = config.users.users.mantas.home;
     # BeamNG's built-in MCP server only listens on 127.0.0.1:29292
     mcp = "127.0.0.1:29292";
@@ -34,7 +35,7 @@
       environmentFile = config.age.secrets.beamng-env.path;
       virtualHosts."http://:${toString port}".extraConfig = ''
         @describe {
-          remote_ip 10.0.1.0/24
+          remote_ip ${lan.subnet}
           path /describe /describe/*
         }
 
@@ -43,7 +44,7 @@
         }
 
         @authorized {
-          remote_ip 10.0.1.0/24
+          remote_ip ${lan.subnet}
           header Authorization "Bearer {$BEAMNG_TOKEN}"
         }
 

@@ -7,15 +7,17 @@
     lib,
     ...
   }: let
+    lan = import ../../_lib/lan.nix;
+
     lanIfName = "net0";
     lanDeviceMac = "98:fa:9b:9e:ef:fb";
-    lanIp = "10.0.1.1";
-    lanIpRangeEnd = "10.0.1.255";
+    lanIp = lan.gateway;
+    lanIpRangeEnd = lan.rangeEnd;
 
     wanIfName = "internet0";
     wanDeviceMac = "00:1b:21:f0:6c:e0";
 
-    servicesIp = "10.0.1.21"; # l4
+    servicesIp = "${lan.prefix}.21"; # l4
     wolPort = 5001;
 
     # Invoked by dnsmasq as `<action> <mac> <ip> [hostname]` on lease changes.
@@ -179,7 +181,7 @@
           ipv4.addresses = [
             {
               address = "${lanIp}";
-              prefixLength = 24;
+              inherit (lan) prefixLength;
             }
           ];
         };
