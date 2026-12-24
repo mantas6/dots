@@ -1,6 +1,10 @@
 # Dedicated unprivileged user for coding agents. Its home is managed by hjem
 # instead of a dots checkout.
-{inputs, ...}: {
+{
+  self,
+  inputs,
+  ...
+}: {
   flake.modules.nixos."agents-t3code-v2" = {
     lib,
     pkgs-unstable,
@@ -35,6 +39,20 @@
         gh
         jq
         ripgrep
+        fd
+
+        # Toolchains and linters agents expect; project specifics belong in devShells
+        python3
+        uv
+        nodejs_24
+        go
+        gcc
+        gnumake
+        shfmt
+        shellcheck
+        alejandra
+
+        self.packages.${pkgs-unstable.stdenv.hostPlatform.system}.bh
       ];
     };
 
