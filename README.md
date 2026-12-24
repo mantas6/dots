@@ -209,6 +209,24 @@ Check the current thresholds:
 sudo tlp-stat -b
 ```
 
+### QUADRO fan control
+
+On hosts with `services-quadro-fan` a service sets the Aquacomputer QUADRO's fans from one of its temperature sensors using liquidctl. The curve is in `nix/features/services/quadro-fan/default.nix`.
+
+The speeds are not saved on the QUADRO: a full power-off brings back the curve stored on it. Stopping the service leaves the fans at a fixed 70%.
+
+See what it sets:
+
+```sh
+journalctl -fu quadro-fan
+```
+
+Show the sensors and fan speeds:
+
+```sh
+sudo liquidctl --match quadro status
+```
+
 ### Troubleshooting auto-upgrade
 
 Check that automatic system upgrades run successfully.
