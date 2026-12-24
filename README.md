@@ -209,6 +209,24 @@ Check the current thresholds:
 sudo tlp-stat -b
 ```
 
+### QUADRO logging
+
+On hosts with `services-quadro-log` a service logs the Aquacomputer QUADRO's temperature sensors and fan speeds every 10 seconds, together with CPU, GPU and SSD temperatures, CPU and GPU load, and CPU and GPU power. It only reads: the fans stay on the curve stored on the QUADRO.
+
+The log is a CSV file that keeps growing by about 1 MB a day. Readings the machine does not report are left empty.
+
+Follow the log:
+
+```sh
+tail -f /var/lib/quadro-log/log.csv
+```
+
+Show the QUADRO's sensors and fan speeds:
+
+```sh
+sudo liquidctl --match quadro status
+```
+
 ### Troubleshooting auto-upgrade
 
 Check that automatic system upgrades run successfully.

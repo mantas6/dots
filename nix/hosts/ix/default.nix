@@ -24,6 +24,7 @@
         services-beamng-gauge
         integrations-beamng-server
         services-sat-backups
+        services-quadro-log
       ])
       ++ [./_hardware.nix];
 
