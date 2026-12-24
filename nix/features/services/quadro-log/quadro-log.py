@@ -34,12 +34,17 @@ def read(path, scale=1):
         return None
 
 
-def chip(name):
-    """Directory of the first hwmon chip with this name."""
-    for file in sorted(HWMON.glob("hwmon*/name")):
-        if file.read_text().strip() == name:
-            return file.parent
-    return HWMON / "missing"
+def chip(name, rank=lambda directory: 0):
+    """Directory of the hwmon chip with this name that ranks highest."""
+    found = [
+        file.parent for file in sorted(HWMON.glob("hwmon*/name"))
+        if file.read_text().strip() == name
+    ]
+    return max(found, key=rank, default=HWMON / "missing")
+
+
+def gpu_memory(directory):
+    return read(directory / "device/mem_info_vram_total") or 0
 
 
 def counters():
@@ -51,7 +56,8 @@ def counters():
 def system(before, now):
     """System readings, with CPU load and power averaged since `before`."""
     seconds, total, idle = (b - a for a, b in zip(before[:3], now[:3]))
-    gpu = chip("amdgpu")
+    # A CPU's integrated GPU uses the same driver and has less memory
+    gpu = chip("amdgpu", gpu_memory)
     row = {
         "CPU temp": read(chip("k10temp") / "temp1_input", 1000),
         "GPU temp": read(gpu / "temp1_input", 1000),
