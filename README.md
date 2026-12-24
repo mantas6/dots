@@ -295,6 +295,30 @@ Stop it manually before the idle timeout:
 sudo systemctl stop chatterbox-proxy docker-chatterbox
 ```
 
+### CLI proxy
+
+Hosts with `agents-cli-proxy-api` (currently `au`) serve [CLIProxyAPI](https://github.com/router-for-me/CLIProxyAPI) on port `8317`, an OpenAI/Gemini/Claude compatible API backed by the accounts logged into it.
+
+Log into a provider on the host (`--codex-device-login`, `--claude-login`, see `cli-proxy-api --help` for the rest) and follow the printed instructions. The running service picks the account up:
+
+```sh
+sudo -u cli-proxy-api cli-proxy-api --config /run/cli-proxy-api/config.yaml --no-browser --codex-device-login
+```
+
+Clients need the API key, which is generated on the first start. Show it on the host:
+
+```sh
+sudo cat /var/lib/cli-proxy-api/api-key
+```
+
+List the available models:
+
+```sh
+curl http://au:8317/v1/models -H "Authorization: Bearer $API_KEY"
+```
+
+To replace the key, delete the file and restart `cli-proxy-api`.
+
 ### File drop
 
 Hosts with `services-rustypaste` (currently `l4`) run [rustypaste](https://github.com/orhun/rustypaste) at <http://pb/> on the LAN. There is no auth; uploads get a random name, are not listed anywhere and are deleted after 24 hours. The page at <http://pb/> takes drag and drop.
