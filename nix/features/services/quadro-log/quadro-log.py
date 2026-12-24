@@ -11,7 +11,7 @@ from liquidctl import find_liquidctl_devices
 INTERVAL = float(os.environ.get("INTERVAL", 10))
 HWMON = Path("/sys/class/hwmon")
 CPU_TIMES = Path("/proc/stat")
-CPU_ENERGY = Path("/sys/class/powercap/intel-rapl:0/energy_uj")
+CPU_ENERGY = Path("/sys/class/powercap/intel-rapl:0")
 
 # Temperatures in °C, speeds in rpm, load in %, power in W
 QUADRO = (
@@ -50,7 +50,8 @@ def gpu_memory(directory):
 def counters():
     """Running totals that CPU load and power are worked out from."""
     times = [int(n) for n in CPU_TIMES.read_text().split("\n")[0].split()[1:9]]
-    return time.monotonic(), sum(times), times[3] + times[4], read(CPU_ENERGY)
+    energy = read(CPU_ENERGY / "energy_uj")
+    return time.monotonic(), sum(times), times[3] + times[4], energy
 
 
 def system(before, now):
@@ -67,9 +68,14 @@ def system(before, now):
         "GPU power": read(gpu / "power1_average", 1e6)
         or read(gpu / "power1_input", 1e6),
     }
-    # The energy counter is missing on some CPUs and wraps around on others
-    if None not in (before[3], now[3]) and now[3] >= before[3]:
-        row["CPU power"] = (now[3] - before[3]) / 1e6 / seconds
+    # The energy counter is missing on some CPUs
+    if None not in (before[3], now[3]):
+        energy = now[3] - before[3]
+        # It starts again from zero after reaching its maximum
+        if energy < 0:
+            energy += read(CPU_ENERGY / "max_energy_range_uj") or 0
+        if energy >= 0:
+            row["CPU power"] = energy / 1e6 / seconds
     return row
 
 
