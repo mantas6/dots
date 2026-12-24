@@ -411,11 +411,11 @@
         "uv2nix": "uv2nix_2"
       },
       "locked": {
-        "lastModified": 1798013999,
-        "narHash": "sha256-gkvvMS0/vxK7kf2gjuj3sNuAPgETkauuSEQQNzh+Qv0=",
+        "lastModified": 1798097825,
+        "narHash": "sha256-aha+uVuxcnUpwsphcp8cb3n+KMFCflglUjuBbfK9G7k=",
         "owner": "mantas6",
         "repo": "voicedm",
-        "rev": "b4040aecd8ce8b57b3b149d2a1a8bc772748ae0b",
+        "rev": "d0753522c31ef7360289aca13d64e036735da0f0",
         "type": "github"
       },
       "original": {
