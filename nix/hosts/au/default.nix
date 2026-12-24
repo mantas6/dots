@@ -16,6 +16,7 @@
         containers-chatterbox-cpu
         jobs-os-upgrade-desktop
         services-ollama-cpu
+        agents-t3code-v2
       ])
       ++ [./_hardware.nix];
 

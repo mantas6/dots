@@ -1,5 +1,8 @@
 # Caddy on the gaming host: BeamNG MCP at /, game files at /files/,
-# writable BeamNG user folder at /user/
+# writable BeamNG user folder at /user/, and the describe mod at /describe/
+# without the token (plain-text "what is around the car" for voice assistants):
+#
+#   curl http://ix:29293/describe/look
 {...}: {
   flake.modules.nixos."integrations-beamng-server" = {
     lib,
@@ -7,7 +10,7 @@
     config,
     ...
   }: let
-    inherit (import ./_vars.nix) port;
+    inherit (import ./_vars.nix) port describePort;
     home = config.users.users.mantas.home;
     # BeamNG's built-in MCP server only listens on 127.0.0.1:29292
     mcp = "127.0.0.1:29292";
@@ -20,15 +23,30 @@
     userDir = "${home}/.local/share/BeamNG/BeamNG.drive/current";
     # Settings, cloud saves and caches stay out of reach
     privatePaths = ["settings" "temp" "knownFiles.json"];
+    # The describe mod, uploaded by hand to mods/unpacked/describe/; the game
+    # binds its listeners to loopback whatever address it is given
+    describe = "127.0.0.1:${toString describePort}";
   in {
     imports = [./_common.nix];
 
     services.caddy = {
       enable = true;
       environmentFile = config.age.secrets.beamng-env.path;
+      # Private and loopback clients only (private_ranges: 10/8, 172.16/12,
+      # 192.168/16, 127/8, fd00::/8, ::1): no fixed LAN subnet to keep in step,
+      # and ix can call itself by name, which resolves to loopback
       virtualHosts."http://:${toString port}".extraConfig = ''
+        @describe {
+          remote_ip private_ranges
+          path /describe /describe/*
+        }
+
+        handle @describe {
+          reverse_proxy ${describe}
+        }
+
         @authorized {
-          remote_ip 10.0.1.0/24
+          remote_ip private_ranges
           header Authorization "Bearer {$BEAMNG_TOKEN}"
         }
 
