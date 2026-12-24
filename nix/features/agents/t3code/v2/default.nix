@@ -19,7 +19,6 @@
       wantedBy = ["multi-user.target"];
       after = ["network-online.target"];
       wants = ["network-online.target"];
-      environment.T3CODE_HOME = "${home}/.local/share/t3";
       serviceConfig = {
         User = user;
         Group = user;
