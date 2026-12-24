@@ -209,19 +209,19 @@ Check the current thresholds:
 sudo tlp-stat -b
 ```
 
-### QUADRO fan control
+### QUADRO logging
 
-On hosts with `services-quadro-fan` a service sets the Aquacomputer QUADRO's fans from one of its temperature sensors using liquidctl. The curve is in `nix/features/services/quadro-fan/default.nix`.
+On hosts with `services-quadro-log` a service logs the Aquacomputer QUADRO's temperature sensors and fan speeds every 10 seconds, together with CPU, GPU and SSD temperatures, CPU and GPU load, and CPU and GPU power. It only reads: the fans stay on the curve stored on the QUADRO.
 
-The speeds are not saved on the QUADRO: a full power-off brings back the curve stored on it. Stopping the service leaves the fans at a fixed 70%.
+The log is a CSV file that keeps growing by about 1 MB a day. Readings the machine does not report are left empty.
 
-See what it sets:
+Follow the log:
 
 ```sh
-journalctl -fu quadro-fan
+tail -f /var/lib/quadro-log/log.csv
 ```
 
-Show the sensors and fan speeds:
+Show the QUADRO's sensors and fan speeds:
 
 ```sh
 sudo liquidctl --match quadro status
