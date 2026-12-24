@@ -7,6 +7,7 @@
     imports = [
       inputs.disko.nixosModules.disko
       inputs.agenix.nixosModules.default
+      inputs.hjem.nixosModules.default
     ];
 
     _module.args = {

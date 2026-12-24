@@ -23,8 +23,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    gauge-web = {
-      url = "github:mantas6/gauge-web";
+    beamng = {
+      url = "github:mantas6/beamng";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

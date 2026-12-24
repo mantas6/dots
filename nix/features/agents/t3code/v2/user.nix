@@ -16,8 +16,6 @@
         builtins.elem (lib.getName pkg) ["claude-code"];
     };
   in {
-    imports = [inputs.hjem.nixosModules.default];
-
     users.groups.${user} = {};
     users.users.${user} = {
       isNormalUser = true;
