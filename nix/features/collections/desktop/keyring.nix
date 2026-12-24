@@ -39,6 +39,8 @@
       description = "Seal a random gnome-keyring password to the TPM2";
       wantedBy = ["multi-user.target"];
       after = ["systemd-tpm2-setup.service"];
+      # Finish before autologin, which starts the unlock below
+      before = ["systemd-user-sessions.service"];
 
       unitConfig = {
         ConditionSecurity = "tpm2";
@@ -53,7 +55,7 @@
 
       script = ''
         head -c 32 /dev/urandom | base64 -w0 |
-          systemd-creds encrypt --user --uid=${user} --with-key=tpm2 \
+          systemd-creds encrypt --user --uid=${user} --with-key=host+tpm2 \
             --name=${credName} - ${credFile}
         chown ${user} ${credFile}
       '';
@@ -61,13 +63,14 @@
 
     # Runs gnome-keyring with the sealed password, so the login keyring is
     # unlocked (created on first run) before any app touches it. Started from
-    # xinitrc; skipped on hosts without a sealed credential.
+    # xinitrc, which warns when this fails. Assert rather than Condition, so that
+    # a missing credential (no TPM2, failed sealing) counts as a failure too.
     systemd.user.services.gnome-keyring-unlock = {
       description = "gnome-keyring with TPM2-sealed login keyring unlock";
 
       unitConfig = {
         ConditionUser = user;
-        ConditionPathExists = credFile;
+        AssertPathExists = credFile;
       };
 
       serviceConfig = {
