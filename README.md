@@ -107,7 +107,7 @@ rebuild-macos-env init
 rebuild-macos-env scheduler
 ```
 
-After editing the config:
+The config is kept in this repo at `home/.config/mac-scheduler/config.toml` and linked by stow. After editing it:
 
 ```sh
 mac-scheduler validate
