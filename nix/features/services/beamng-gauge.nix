@@ -3,8 +3,12 @@
 {inputs, ...}: {
   flake.modules.nixos."services-beamng-gauge" = {config, ...}: {
     imports = [
-      inputs.gauge-web.nixosModules.default
-      inputs.hjem.nixosModules.default
+      inputs.beamng.nixosModules.gauge-web
+      # The key lets several features import it, loading it once per host
+      {
+        key = "hjem";
+        imports = [inputs.hjem.nixosModules.default];
+      }
     ];
 
     services.gauge-web = {

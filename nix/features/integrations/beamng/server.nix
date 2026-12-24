@@ -23,7 +23,7 @@
     userDir = "${home}/.local/share/BeamNG/BeamNG.drive/current";
     # Settings, cloud saves and caches stay out of reach
     privatePaths = ["settings" "temp" "knownFiles.json"];
-    # The describe mod, uploaded by hand to mods/unpacked/describe/; the game
+    # The describe mod, installed by integrations-beamng-mods; the game
     # binds its listeners to loopback whatever address it is given
     describe = "127.0.0.1:${toString describePort}";
   in {
