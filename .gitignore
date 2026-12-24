@@ -1,7 +1,3 @@
-/srv/*/data/*
-/srv/*/.env
-/srv/*.local
-
 /result
 
 vendor
