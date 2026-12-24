@@ -7,11 +7,11 @@
     # Speed the fans are left at when the service stops.
     exitDuty = 70;
 
-    quadroFan = pkgs.writeShellApplication {
-      name = "quadro-fan";
-      runtimeInputs = with pkgs; [liquidctl jq coreutils];
-      text = builtins.readFile ./quadro-fan.bash;
-    };
+    quadroFan =
+      pkgs.writers.writePython3Bin "quadro-fan" {
+        libraries = [pkgs.python3Packages.liquidctl];
+      }
+      (builtins.readFile ./quadro-fan.py);
   in {
     environment.systemPackages = [pkgs.liquidctl];
 
