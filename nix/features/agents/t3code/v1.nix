@@ -1,5 +1,5 @@
 {...}: {
-  flake.modules.nixos."agents-t3code" = {
+  flake.modules.nixos."agents-t3code-v1" = {
     lib,
     config,
     pkgs-unstable,
