@@ -8,7 +8,14 @@ base="$REMOTE_ROOT"
 cmd="exec \$SHELL -l"
 
 if [ $# != 0 ]; then
-    cmd=$(printf "'%s' " "$@")
+    cmd=$(
+        for arg; do
+            printf "'"
+            # End the quote, escape the apostrophe, and reopen the quote.
+            printf '%s' "$arg" | sed "s/'/'\\\\''/g"
+            printf "' "
+        done
+    )
 else
     if [ -n "${TMUX:-}" ]; then
         tmux send-keys 'export EDITOR=vim; shopt -s autocd' C-m
