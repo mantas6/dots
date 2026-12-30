@@ -35,7 +35,7 @@ cd "$dir"
 files=$($files_cmd)
 
 for fragment in "$@"; do
-    files=$(echo "$files" | grep "$fragment")
+    files=$(echo "$files" | grep -e "$fragment")
 done
 
 export FZF_DEFAULT_OPTS="$opts"
