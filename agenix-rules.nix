@@ -37,6 +37,11 @@ in {
     armor = true;
   };
 
+  "${basePath}/notifications-token.age" = {
+    publicKeys = users ++ [systems.l4];
+    armor = true;
+  };
+
   "${basePath}/backups-token.age" = {
     publicKeys = users ++ [systems.pd systems.l4 systems.mt systems.ix];
     armor = true;
