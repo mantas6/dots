@@ -6,7 +6,7 @@
     pkgs,
     ...
   }: let
-    mods = ["describe" "small_fueltanks"];
+    mods = ["clean_hud" "describe" "gpslog" "small_fueltanks"];
     packages = inputs.beamng.packages.${pkgs.stdenv.hostPlatform.system};
   in {
     # Copies, not store symlinks, so the game reads them like any other mod

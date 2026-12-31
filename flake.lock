@@ -27,11 +27,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798105855,
-        "narHash": "sha256-TbDA0UVEJA58YamkQ3CZyrUxn4GoAzE4++2fs0VLiug=",
+        "lastModified": 1798698606,
+        "narHash": "sha256-4JwtUMImOwcNKIhHxrUDjstxNHGgoKrzunzUO3ezdwg=",
         "owner": "mantas6",
         "repo": "beamng",
-        "rev": "07366993f13670716a306a330a04ae724756f085",
+        "rev": "1fa4376786e0872c48f2e515103f92f6b4dad40c",
         "type": "github"
       },
       "original": {
