@@ -4,6 +4,8 @@
 
 /result
 
+/home/.claude/settings.json
+
 vendor
 node_modules
 
