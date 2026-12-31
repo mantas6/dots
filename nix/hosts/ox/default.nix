@@ -13,9 +13,8 @@
         base
         base-home
         disks-efi
-        containers-chatterbox-cpu
         jobs-os-upgrade-desktop
-        services-ollama-cpu
+        services-ollama-rocm
       ])
       ++ [./_hardware.nix];
 
