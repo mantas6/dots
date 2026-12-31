@@ -16,7 +16,7 @@
         containers-chatterbox-cpu
         jobs-os-upgrade-desktop
         services-ollama-cpu
-        integrations-beamng-client
+        integrations-beamng-agent-client
         agents-t3code-v2
       ])
       ++ [./_hardware.nix];

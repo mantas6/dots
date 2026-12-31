@@ -3,7 +3,8 @@
   flake.modules.nixos."integrations-beamng-hermes-client" = {config, ...}: let
     inherit (import ./_vars.nix) url;
   in {
-    imports = [./_common.nix];
+    # KEY=value file holding BEAMNG_TOKEN, loaded as root
+    age.secrets.beamng-env.file = ../../../_lib/secrets/beamng-env.age;
 
     services.hermes-agent = {
       # BEAMNG_TOKEN and BEAMNG_URL land in Hermes' env

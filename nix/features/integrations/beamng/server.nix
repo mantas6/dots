@@ -27,7 +27,8 @@
     # binds its listeners to loopback whatever address it is given
     describe = "127.0.0.1:${toString describePort}";
   in {
-    imports = [./_common.nix];
+    # KEY=value file holding BEAMNG_TOKEN, loaded as root
+    age.secrets.beamng-env.file = ../../../_lib/secrets/beamng-env.age;
 
     services.caddy = {
       enable = true;
