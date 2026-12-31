@@ -15,6 +15,10 @@
       # Unload models when idle or when GPU memory runs short, as other
       # services (e.g. Ollama) may share the GPU
       auto_evict = true;
+
+      # Lemonade picks Vulkan by itself, which generates images slower. The
+      # backend is downloaded on first use, in the version the image pins
+      sdcpp.backend = "rocm";
     };
   in {
     virtualisation.oci-containers.containers.lemonade = {
