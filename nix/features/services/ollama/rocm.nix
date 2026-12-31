@@ -6,5 +6,9 @@
     imports = [./_common.nix];
 
     services.ollama.package = pkgs-unstable.ollama-rocm;
+
+    # Ollama looks for GPUs only once, when it starts, and stays on the CPU if
+    # the driver is not loaded by then; load it before any service starts
+    hardware.amdgpu.initrd.enable = true;
   };
 }
