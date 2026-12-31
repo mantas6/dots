@@ -43,7 +43,7 @@ in {
   };
 
   "${basePath}/beamng-env.age" = {
-    publicKeys = users ++ [systems.ix systems.rt systems.ag];
+    publicKeys = users ++ allSystems;
     armor = true;
   };
 }
