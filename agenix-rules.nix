@@ -5,9 +5,6 @@ let
 
   allSystems = builtins.attrValues systems;
 
-  # Everything on the home network, sat is a remote VPS
-  homeSystems = builtins.attrValues (removeAttrs systems ["sat"]);
-
   basePath = "nix/_lib/secrets";
 in {
   "${basePath}/sat-base-url.age" = {
@@ -46,7 +43,7 @@ in {
   };
 
   "${basePath}/beamng-env.age" = {
-    publicKeys = users ++ homeSystems;
+    publicKeys = users ++ allSystems;
     armor = true;
   };
 }
