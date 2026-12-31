@@ -1,5 +1,6 @@
 # gauge-web instrument cluster for BeamNG.drive on the gaming host: dashboard
-# for the LAN on http://<host>:8500, its mod copied into the game's user folder
+# for the LAN on http://<host>:8500, with a map page for BeamNG.Earth's GPS at
+# /map.html, its mod copied into the game's user folder
 {inputs, ...}: {
   flake.modules.nixos."services-beamng-gauge" = {config, ...}: {
     imports = [inputs.beamng.nixosModules.gauge-web];
