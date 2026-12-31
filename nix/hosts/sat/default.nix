@@ -23,6 +23,9 @@
 
     users.users.mantas.hashedPassword = "$y$j9T$tWZJEW0K.eEV.zQfnBbyh0$ieDjH/01NA6DLLeapQa1VPTnYKtP5rE36mTRi8ueuI5";
 
+    # Weekly, the night after the flake-update workflow (Wed 12:00 UTC) bumps flake.lock
+    system.autoUpgrade.dates = "Thu 02:00";
+
     networking.hostName = "sat";
 
     networking.useDHCP = false;

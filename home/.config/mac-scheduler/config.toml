@@ -1,0 +1,19 @@
+# Timers and services run by mac-scheduler under the login shell.
+# After editing: mac-scheduler validate && mac-scheduler reload
+
+[timer.tg-update]
+command = "tg update"
+every = "5m"
+
+[timer.tg-pull]
+command = "tg pull"
+every = "5m"
+
+[timer.clean-downloads]
+description = "Move everything in Downloads to the trash"
+command = "trash ~/Downloads/*"
+cron = "0 7 * * *"
+persistent = true
+
+[service.jr-dev]
+command = "php ~/Repos/jr/artisan dev -i"

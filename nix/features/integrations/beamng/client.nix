@@ -12,6 +12,9 @@
 #   curl -T my.pc -H "Authorization: Bearer $BEAMNG_TOKEN" http://ix:29293/user/vehicles/etk800/my.pc
 {...}: {
   flake.modules.nixos."integrations-beamng-client" = {
-    imports = [./_common.nix];
+    age.secrets.beamng-env = {
+      file = ../../../_lib/secrets/beamng-env.age;
+      owner = "mantas";
+    };
   };
 }

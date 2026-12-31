@@ -32,6 +32,11 @@ in {
     armor = true;
   };
 
+  "${basePath}/machine-inspection-token.age" = {
+    publicKeys = users ++ [systems.au systems.rt];
+    armor = true;
+  };
+
   "${basePath}/leases-token.age" = {
     publicKeys = users ++ [systems.pd];
     armor = true;
@@ -43,7 +48,7 @@ in {
   };
 
   "${basePath}/beamng-env.age" = {
-    publicKeys = users ++ [systems.ix systems.rt systems.ag];
+    publicKeys = users ++ allSystems;
     armor = true;
   };
 }

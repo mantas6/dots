@@ -20,6 +20,26 @@
         "type": "github"
       }
     },
+    "beamng": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798703077,
+        "narHash": "sha256-WC8v1MutBH4CWCVHszlC6PP9pJjkLzX2jk0EEutmzaU=",
+        "owner": "mantas6",
+        "repo": "beamng",
+        "rev": "d40fc29652bb250a825a03876dfef77cc7ec8ed3",
+        "type": "github"
+      },
+      "original": {
+        "owner": "mantas6",
+        "repo": "beamng",
+        "type": "github"
+      }
+    },
     "disko": {
       "inputs": {
         "nixpkgs": [
@@ -27,11 +47,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797831594,
-        "narHash": "sha256-g3pRPnE1Tp53eoaaEpDQSryDX2CSKh25rW2f+Hz+l78=",
+        "lastModified": 1797949780,
+        "narHash": "sha256-XwF3dhY89Ztg4EbR8qpMmMKSh+DkQxdv7xvbB/QtM/w=",
         "owner": "nix-community",
         "repo": "disko",
-        "rev": "3e14a26897708a94c42a5ffdf1a5b5b20a46138f",
+        "rev": "2e99380b326b8007a24c3ab27551a9de8c652e1c",
         "type": "github"
       },
       "original": {
@@ -89,16 +109,36 @@
         "uv2nix": "uv2nix"
       },
       "locked": {
-        "lastModified": 1797911756,
-        "narHash": "sha256-rcq4M1I9ux7kyDBLZySf06eWezCp3cCRfa84JMH8fnw=",
+        "lastModified": 1798657003,
+        "narHash": "sha256-rzUEvXkbxvufvpigfcbubNpw1+OYXGmCwctLBrZ5hE4=",
         "owner": "NousResearch",
         "repo": "hermes-agent",
-        "rev": "b1645bc40fa632d9a2abc3f683c8be608e53487f",
+        "rev": "3b1c99be3870bedfd906b3b57100c1e5290416fe",
         "type": "github"
       },
       "original": {
         "owner": "NousResearch",
         "repo": "hermes-agent",
+        "type": "github"
+      }
+    },
+    "hjem": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798581216,
+        "narHash": "sha256-185V9XkUsBkIVpNO/pWF8sZcXdtsko5lJCEwOBiPu2E=",
+        "owner": "feel-co",
+        "repo": "hjem",
+        "rev": "c498394da46e48fd817dfeefe513ad60fadaab23",
+        "type": "github"
+      },
+      "original": {
+        "owner": "feel-co",
+        "repo": "hjem",
         "type": "github"
       }
     },
@@ -171,11 +211,11 @@
     },
     "nixpkgs-unstable": {
       "locked": {
-        "lastModified": 1797493581,
-        "narHash": "sha256-TqYGLvvevR9E1EF4SG3Juq2yTNZ3bhzbSDR5BchNoX4=",
-        "rev": "1e69be93f90631933f1b6cb823bc985c152d2575",
+        "lastModified": 1798613536,
+        "narHash": "sha256-wgwDaOoK6o5SgQVK8Iha6xCdSewllUOOmAVSelLAOT8=",
+        "rev": "c844c734907996d0ba3628f9b4815934b41e6248",
         "type": "tarball",
-        "url": "https://releases.nixos.org/nixpkgs/nixpkgs-27.05pre1144026.1e69be93f906/nixexprs.tar.zst"
+        "url": "https://releases.nixos.org/nixpkgs/nixpkgs-27.05pre1155442.c844c7349079/nixexprs.tar.zst"
       },
       "original": {
         "id": "nixpkgs",
@@ -185,11 +225,11 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1797808816,
-        "narHash": "sha256-KIei5/P2qnEPGGAy4bjNXmIv9kI39Ew7CAYHNIibMdo=",
-        "rev": "1fbe61b5b2777efca71359c92e61e1a638760997",
+        "lastModified": 1798627441,
+        "narHash": "sha256-ZaB88LFhlg4gxD0r8PE9dGAxygc0KcbBe0xFvJL1V+I=",
+        "rev": "02a9f7a576edafdffba565cbfd9fabf5996e88f6",
         "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/26.11/nixos-26.11.3221.1fbe61b5b277/nixexprs.tar.zst"
+        "url": "https://releases.nixos.org/nixos/26.11/nixos-26.11.3996.02a9f7a576ed/nixexprs.tar.zst"
       },
       "original": {
         "id": "nixpkgs",
@@ -300,9 +340,11 @@
     "root": {
       "inputs": {
         "agenix": "agenix",
+        "beamng": "beamng",
         "disko": "disko",
         "flake-parts": "flake-parts",
         "hermes-agent": "hermes-agent",
+        "hjem": "hjem",
         "import-tree": "import-tree",
         "nixpkgs": "nixpkgs_2",
         "nixpkgs-unstable": "nixpkgs-unstable",
@@ -369,11 +411,11 @@
         "uv2nix": "uv2nix_2"
       },
       "locked": {
-        "lastModified": 1797931660,
-        "narHash": "sha256-06zlfiwlbN6zk1noLH5Lpr5fxQeur6LXOwkFm7rRvnY=",
+        "lastModified": 1798703533,
+        "narHash": "sha256-c02taSJetTX5rQQcwC5cYoAMS5w8dNprp5ObnewGt80=",
         "owner": "mantas6",
         "repo": "voicedm",
-        "rev": "89617943609fbbf6a3b04abb5d5267e38033e2e3",
+        "rev": "3c52e6683ae8e62b6e118d269d135f1cdec248a6",
         "type": "github"
       },
       "original": {

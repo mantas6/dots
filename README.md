@@ -99,6 +99,22 @@ Run the script again to continue setup:
 rebuild-macos-env init
 ```
 
+### Scheduler
+
+[mac-scheduler](https://github.com/mantas6/mac-scheduler) runs timers and services from `~/.config/mac-scheduler/config.toml` under the login shell. The `misc` step installs or updates it and registers it as a login service (no root needed):
+
+```sh
+rebuild-macos-env misc
+```
+
+The config is kept in this repo at `home/.config/mac-scheduler/config.toml` and linked by stow. After editing it:
+
+```sh
+mac-scheduler validate
+mac-scheduler reload
+mac-scheduler status
+```
+
 ### Brew
 
 Update all packages:
@@ -193,6 +209,24 @@ Check the current thresholds:
 sudo tlp-stat -b
 ```
 
+### QUADRO logging
+
+On hosts with `services-quadro-log` a service logs the Aquacomputer QUADRO's temperature sensors and fan speeds every 10 seconds, together with CPU, GPU and SSD temperatures, CPU and GPU load, and CPU and GPU power. It only reads: the fans stay on the curve stored on the QUADRO.
+
+The log is a CSV file that keeps growing by about 1 MB a day. Readings the machine does not report are left empty.
+
+Follow the log:
+
+```sh
+tail -f /var/lib/quadro-log/log.csv
+```
+
+Show the QUADRO's sensors and fan speeds:
+
+```sh
+sudo liquidctl --match quadro status
+```
+
 ### Troubleshooting auto-upgrade
 
 Check that automatic system upgrades run successfully.
@@ -223,7 +257,9 @@ systemctl status nixos-upgrade.timer
 
 ### Chatterbox TTS
 
-Hosts with `containers-chatterbox` (currently `lm`) serve [Chatterbox Turbo](https://github.com/resemble-ai/chatterbox) text-to-speech on an AMD GPU (ROCm) on port `8004` with an OpenAI-compatible API. The container starts on the first connection and stops after 15 minutes without traffic, so the first request after idle takes a while (tens of seconds, several minutes on the very first run while the model downloads). Use a generous client timeout.
+Hosts with `containers-chatterbox-rocm` (currently `lm`, on its AMD GPU) or `containers-chatterbox-cpu` (currently `au`) serve [Chatterbox Turbo](https://github.com/resemble-ai/chatterbox) text-to-speech on port `8004` with an OpenAI-compatible API. The container starts on the first connection and stops after 15 minutes without traffic, so the first request after idle takes a while (tens of seconds, several minutes on the very first run while the model downloads). Use a generous client timeout.
+
+On the CPU generating speech is much slower.
 
 Generate speech with the default female voice:
 
@@ -258,6 +294,34 @@ Stop it manually before the idle timeout:
 ```sh
 sudo systemctl stop chatterbox-proxy docker-chatterbox
 ```
+
+### Lemonade image generation
+
+Hosts with `containers-lemonade` (currently `ox`) run [Lemonade](https://github.com/lemonade-sdk/lemonade) on port `13305`, with a web UI at <http://ox:13305/> for downloading models and generating images. There is no auth. A model is unloaded after 5 minutes without use, or sooner when GPU memory runs short, so the first request after that takes longer.
+
+List the available models and download one (from the host, or with the model manager in the web UI):
+
+```sh
+sudo docker exec lemonade lemonade list
+sudo docker exec lemonade lemonade pull SDXL-Turbo
+```
+
+Generate an image through the OpenAI-compatible API:
+
+```sh
+curl http://ox:13305/v1/images/generations \
+  -H 'Content-Type: application/json' \
+  -d '{"model":"SDXL-Turbo","prompt":"A lighthouse at dawn","size":"512x512","response_format":"b64_json"}' \
+  | jq -r '.data[0].b64_json' | base64 -d >out.png
+```
+
+Show which backends the GPU supports:
+
+```sh
+sudo docker exec lemonade lemonade backends
+```
+
+Models live in `/var/lib/lemonade/cache` on the host.
 
 ### File drop
 

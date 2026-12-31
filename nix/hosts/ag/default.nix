@@ -25,7 +25,7 @@
         integrations-beamng-client
         agents-claude-timer
         agents-codex-timer
-        agents-t3code
+        agents-t3code-v1
       ])
       ++ [./_hardware.nix];
 
