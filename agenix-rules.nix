@@ -32,6 +32,11 @@ in {
     armor = true;
   };
 
+  "${basePath}/machine-inspection-token.age" = {
+    publicKeys = users ++ [systems.au systems.rt];
+    armor = true;
+  };
+
   "${basePath}/leases-token.age" = {
     publicKeys = users ++ [systems.pd];
     armor = true;

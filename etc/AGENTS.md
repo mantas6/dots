@@ -5,3 +5,4 @@
 - Repo code, comments, descriptions should never contain personal data or details from local systems or other repos
 - Use `tmp/` directory of the repo for scratch content
 - Run subagents at high effort
+- To learn the hardware config of a system (CPU, GPU, memory, disks, network), use the machines API through the `sat` CLI: `sat machine list` for names, `sat machine show <name> --json` for everything the machine reported
