@@ -295,6 +295,34 @@ Stop it manually before the idle timeout:
 sudo systemctl stop chatterbox-proxy docker-chatterbox
 ```
 
+### Lemonade image generation
+
+Hosts with `containers-lemonade` (currently `ox`) run [Lemonade](https://github.com/lemonade-sdk/lemonade) on port `13305`, with a web UI at <http://ox:13305/> for downloading models and generating images. There is no auth. A model is unloaded after 5 minutes without use, or sooner when GPU memory runs short, so the first request after that takes longer.
+
+List the available models and download one (from the host, or with the model manager in the web UI):
+
+```sh
+sudo docker exec lemonade lemonade list
+sudo docker exec lemonade lemonade pull SDXL-Turbo
+```
+
+Generate an image through the OpenAI-compatible API:
+
+```sh
+curl http://ox:13305/v1/images/generations \
+  -H 'Content-Type: application/json' \
+  -d '{"model":"SDXL-Turbo","prompt":"A lighthouse at dawn","size":"512x512","response_format":"b64_json"}' \
+  | jq -r '.data[0].b64_json' | base64 -d >out.png
+```
+
+Show which backends the GPU supports:
+
+```sh
+sudo docker exec lemonade lemonade backends
+```
+
+Models live in `/var/lib/lemonade/cache` on the host.
+
 ### File drop
 
 Hosts with `services-rustypaste` (currently `l4`) run [rustypaste](https://github.com/orhun/rustypaste) at <http://pb/> on the LAN. There is no auth; uploads get a random name, are not listed anywhere and are deleted after 24 hours. The page at <http://pb/> takes drag and drop.

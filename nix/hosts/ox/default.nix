@@ -12,6 +12,7 @@
       (with self.modules.nixos; [
         base
         base-home
+        containers-lemonade
         disks-efi
         jobs-os-upgrade-desktop
         services-ollama-rocm
