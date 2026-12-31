@@ -5,6 +5,12 @@
     enable = true;
     host = "0.0.0.0";
     openFirewall = true;
+    # Quantized KV cache needs flash attention; q8_0 cache roughly halves
+    # KV cache memory use
+    environmentVariables = {
+      OLLAMA_FLASH_ATTENTION = "1";
+      OLLAMA_KV_CACHE_TYPE = "q8_0";
+    };
   };
 
   # Survive OOM kills (e.g. loading two models at once): keep the server
