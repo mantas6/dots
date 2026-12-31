@@ -20,6 +20,8 @@
 
     disko.devices.disk.main-disk.device = "/dev/nvme0n1";
 
+    features.wakeOnLanAdapterMAC = "84:47:09:aa:8e:ca";
+
     networking.hostName = "ox";
 
     system.stateVersion = "26.11";
