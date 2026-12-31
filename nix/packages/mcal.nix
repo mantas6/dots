@@ -4,7 +4,7 @@
     inputs',
     ...
   }: let
-    rev = "c4a437dc770d86ff50b9152dc3d82d16dc142b79";
+    rev = "665a8d4a3a6287d5ccdd0538cc3b61740c444dc9";
     shortRev = builtins.substring 0 7 rev;
     goPkgs = inputs'.nixpkgs-unstable.legacyPackages;
   in {
@@ -16,7 +16,7 @@
         owner = "mantas6";
         repo = "mcal";
         inherit rev;
-        hash = "sha256-h9DuKKw2aUEMwuafYs/39BN0NCXey1W8qZOWKNFkP+U=";
+        hash = "sha256-tx17AORG1rLgNpk4zG7NBeEAJI0CE043CXaDsMvyAJY=";
       };
 
       vendorHash = null;
