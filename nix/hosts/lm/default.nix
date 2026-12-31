@@ -27,11 +27,13 @@
 
     networking.hostName = "lm";
 
-    # The local Ollama first, then the ones on `au` and `w` (a Mac that is not
-    # always on); the model picker offers all of them and marks those that are down
+    # The local Ollama first, then the ones on `au`, `ox` and `w` (a Mac that is
+    # not always on); the model picker offers all of them and marks those that
+    # are down
     services.voicedm.ollamaUrls = [
       "http://localhost:11434"
       "http://au:11434"
+      "http://ox:11434"
       "http://w:11434"
     ];
 
