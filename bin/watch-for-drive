@@ -2,6 +2,8 @@
 # Watch for plugged in drives
 
 set -euo 'pipefail'
+# Let the count limit exit the script, not just the pipeline's subshell.
+shopt -s lastpipe
 
 count=''
 dev_type="part"
