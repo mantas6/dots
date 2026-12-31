@@ -22,6 +22,7 @@
         # services-printing
         services-docker
         services-beamng-gauge
+        integrations-beamng-mods
         integrations-beamng-server
         services-sat-backups
         services-quadro-log
