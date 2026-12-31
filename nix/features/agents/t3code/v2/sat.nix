@@ -16,11 +16,10 @@
       };
     };
 
-    # sat's default locations rather than SAT_*_PATH, so it works without the
-    # service's env. Links to the decrypted files, which stay out of the store
-    hjem.users.${user}.files = {
-      ".local/state/sat/url".source = secrets.sat-base-url.path;
-      ".local/state/sat/token".source = secrets.machine-inspection-token.path;
+    # Agents inherit the service's env
+    systemd.services.t3code.environment = {
+      SAT_URL_PATH = secrets.sat-base-url.path;
+      SAT_TOKEN_PATH = secrets.machine-inspection-token.path;
     };
   };
 }
