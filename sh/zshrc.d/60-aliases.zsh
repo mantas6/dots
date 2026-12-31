@@ -39,7 +39,7 @@ alias g='git status --short --branch'
 
 alias lg='lazygit'
 alias ff='fastfetch'
-alias onefetch='onefetch --no-color-palette --no-merges --include-hidden'
+alias onefetch='onefetch --no-color-blocks --no-merges --include-hidden'
 
 [[ $OSTYPE != darwin* ]] && alias cal='cal --monday'
 [[ $OSTYPE == darwin* ]] && alias cal='cal -A 2'
