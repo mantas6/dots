@@ -40,6 +40,11 @@
 
     features.wakeOnLanAdapterMAC = "04:7c:16:4f:88:ea";
 
+    # Chromium decodes video on the iGPU while rendering on the discrete card,
+    # and the failed cross-GPU buffer import kills its GPU process. Pin VA-API
+    # to the card that drives the displays.
+    features.chromiumArgs = ["--render-node-override=/dev/dri/by-path/pci-0000:03:00.0-render"];
+
     # services.xserver.dpi = 100;
 
     networking.hostName = "ix";
